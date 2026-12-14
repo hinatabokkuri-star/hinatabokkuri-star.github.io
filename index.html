@@ -1159,6 +1159,9 @@
     flex-direction: column;
     min-height: 0;
   }
+  .mv-card-link { color: inherit; text-decoration: none; }
+  .mv-card-link .mv-title, .mv-card-link .mv-comment { display: block; }
+  .featured-card .featured-mv-link { display: inline-block; margin-top: .45rem; color: var(--cyan); font-size: .76rem; }
   .mv-card:hover { transform: translateY(-3px); border-color: var(--pink); }
   .mv-thumb {
     aspect-ratio: 9 / 16;
@@ -1785,8 +1788,16 @@
     </div>
   </div>
 
-  <h2 class="section-title">🎬 Music Videos</h2>
+  <h2 id="music-videos" class="section-title">🎬 Music Videos</h2>
   <div class="mv-row">
+    <a class="mv-card mv-card-link" href="mv/hyakki-kage/">
+      <span class="mv-thumb" style="background-image: url('mv/hyakki-kage/poster-vertical.jpg')"></span>
+      <span class="mv-meta">
+        <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦・横</span></span>
+        <span class="mv-title">百鬼夜行絵巻 〜あしたも、影かして〜</span>
+        <span class="mv-comment">雨の町から逃げ出した影と、一つ目の番傘。</span>
+      </span>
+    </a>
     <div class="mv-card" data-yt="DnprZZdkIY4">
       <div class="mv-thumb" style="background-image: url('covers/kaguya_hime_tsuki_e_kaeru_mae_ni.jpg')"></div>
       <div class="mv-meta">
@@ -2657,7 +2668,7 @@ function updateMediaSession(s) {
   if (!('mediaSession' in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
     title: s.title,
-    artist: 'hinatabokkuri',
+    artist: s.artist || 'hinatabokkuri',
     album: 'HINATA AI MUSIC',
     artwork: [
       { src: s.cover, sizes: '512x512', type: 'image/jpeg' },
@@ -3258,7 +3269,8 @@ function renderAbout() {
   const mediaLink = s.playback === 'suno'
     ? `<a class="np-dl-btn" href="https://suno.com/song/${s.sunoId}" target="_blank" rel="noopener">↗ Sunoで開く</a>`
     : `<a class="np-dl-btn" href="music/${s.file}" download="${s.title}.mp3">⬇ MP3 ダウンロード</a>`;
-  el.innerHTML = `<div>${s.comment || '（説明なし）'}</div>${meta ? `<div class="np-about-meta">${meta}</div>` : ''}${mediaLink}`;
+  const mvLink = s.mv ? `<a class="np-dl-btn" href="${s.mv}">▶ MVを観る</a>` : '';
+  el.innerHTML = `<div>${s.comment || '（説明なし）'}</div>${meta ? `<div class="np-about-meta">${meta}</div>` : ''}${mediaLink}${mvLink}`;
 }
 
 function renderQueue() {
@@ -3296,11 +3308,13 @@ function renderFeatured() {
       <div class="meta">
         <div class="ft-title">${s.title}</div>
         <div class="ft-sub">${s.comment}</div>
+        ${s.mv ? `<a class="featured-mv-link" href="${s.mv}">▶ MVを観る</a>` : ''}
       </div>
     </div>
   `).join('');
   featuredRow.querySelectorAll('.featured-card').forEach(card => {
-    card.addEventListener('click', () => {
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a')) return;
       const s = SONGS.find(x => x.file === card.dataset.file);
       if (!s) return;
       queue = [...SONGS];
@@ -3663,7 +3677,7 @@ initMvScrollbar();
 const mvModal = document.getElementById('mvModal');
 const mvModalInner = document.getElementById('mvModalInner');
 const mvIframe = document.getElementById('mvIframe');
-document.querySelectorAll('.mv-card').forEach(card => {
+document.querySelectorAll('.mv-card[data-yt]').forEach(card => {
   card.addEventListener('click', () => {
     const id = card.dataset.yt;
     const type = card.dataset.ytType;

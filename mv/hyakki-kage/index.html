@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101119">
+  <title>百鬼夜行絵巻 〜あしたも、影かして〜｜ひなたぼっくり</title>
+  <meta name="description" content="雨の町を歩く付喪神たちの数え歌。ひなたぼっくりのMVを縦・横の両方で。">
+  <link rel="canonical" href="https://hinatabokkuri-star.github.io/mv/hyakki-kage/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="百鬼夜行絵巻 〜あしたも、影かして〜">
+  <meta property="og:description" content="からん、ころん。雨の町を歩く付喪神たちの数え歌。">
+  <meta property="og:image" content="https://hinatabokkuri-star.github.io/mv/hyakki-kage/poster-wide.jpg">
+  <meta property="og:url" content="https://hinatabokkuri-star.github.io/mv/hyakki-kage/">
+  <meta name="twitter:card" content="summary_large_image">
+  <style>
+    :root {
+      color-scheme: dark;
+      color: #f6ecdc;
+      background: #101119;
+      font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+      line-height: 1.65;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100svh;
+      margin: 0;
+      background: radial-gradient(ellipse at 50% -10%, #3a251b, #101119 65%);
+    }
+    main { max-width: 1120px; margin: auto; padding: 1.35rem clamp(1rem, 4vw, 3rem) 3rem; }
+    a { color: inherit; text-underline-offset: .28em; }
+    :is(a, button, video):focus-visible { outline: 2px solid #ffd086; outline-offset: 4px; }
+    .back { color: #e3ccac; font-size: .875rem; }
+    header {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: .8rem 1.5rem;
+      margin: clamp(1.45rem, 4vw, 2.5rem) 0 1.1rem;
+    }
+    h1 {
+      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
+      font-size: clamp(2rem, 6vw, 3.8rem);
+      line-height: 1.15;
+      letter-spacing: .06em;
+      margin: 0;
+    }
+    h1 span { display: block; font-size: .4em; letter-spacing: .04em; margin-top: .35em; }
+    .credit { color: #d8b992; font-size: .9rem; margin: .7rem 0 0; }
+    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
+    .format-link, .music-link {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid #765b48;
+      border-radius: 5px;
+      padding: .35rem .8rem;
+      text-decoration: none;
+      font-size: .875rem;
+      white-space: nowrap;
+    }
+    .format-link:hover, .music-link:hover { border-color: #ffd18e; }
+    .format-link[aria-current="true"] {
+      background: #f6d398;
+      border-color: #f6d398;
+      color: #26180f;
+      font-weight: bold;
+    }
+    figure { margin: 0; }
+    video {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      margin-inline: auto;
+      border: 1px solid #684c37;
+      border-radius: 9px;
+      background: #080809;
+      box-shadow: 0 22px 65px #0008;
+    }
+    video[data-format="vertical"] { width: min(100%, 25rem, max(16rem, calc(68svh * .5625))); aspect-ratio: 9 / 16; }
+    figcaption { margin-top: 1rem; color: #dfcdb7; }
+    .fallback { margin-top: .6rem; font-size: .875rem; }
+    [hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../#music-videos">← HINATA AI MUSIC</a>
+    <header>
+      <div>
+        <h1>百鬼夜行絵巻<span>あしたも、影かして</span></h1>
+        <p class="credit">ひなたぼっくり　・　MV　・　2分20秒</p>
+      </div>
+      <nav class="toolbar" aria-label="視聴方法">
+        <a class="format-link" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-16x9-b6a8874b76.mp4" data-format="wide" data-poster="poster-wide.jpg" aria-current="true">横版</a>
+        <a class="format-link" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-9x16-63307d4477.mp4" data-format="vertical" data-poster="poster-vertical.jpg">縦版</a>
+        <a class="music-link" href="../../?play=hyakki-kage">音楽版を聴く</a>
+      </nav>
+    </header>
+    <figure>
+      <video id="mv" controls playsinline preload="metadata" data-format="wide"
+        poster="poster-wide.jpg" src="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-16x9-b6a8874b76.mp4"
+        aria-label="百鬼夜行絵巻のミュージックビデオ、歌詞入り"></video>
+      <figcaption>からん、ころん。雨の町で、付喪神の行列にもうひとつ足音がまぎれこむ。</figcaption>
+      <p class="fallback" id="mv-error" role="status" hidden><a id="direct-video" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-16x9-b6a8874b76.mp4">動画を直接開く</a></p>
+    </figure>
+  </main>
+  <script>
+    const player = document.getElementById('mv');
+    const options = [...document.querySelectorAll('.format-link')];
+    const fallback = document.getElementById('mv-error');
+    const directVideo = document.getElementById('direct-video');
+    let pendingTime = null;
+    player.addEventListener('loadedmetadata', () => {
+      if (pendingTime !== null && Number.isFinite(player.duration)) {
+        player.currentTime = Math.min(pendingTime, player.duration);
+      }
+      pendingTime = null;
+      fallback.hidden = true;
+    });
+    player.addEventListener('error', () => { fallback.hidden = false; });
+
+    function selectFormat(option) {
+      if (player.dataset.format === option.dataset.format) return;
+      const keepPlaying = !player.paused && !player.ended;
+      pendingTime = pendingTime ?? player.currentTime;
+      fallback.hidden = true;
+      directVideo.href = option.href;
+      player.dataset.format = option.dataset.format;
+      player.poster = option.dataset.poster;
+      player.src = option.href;
+      options.forEach(link => {
+        if (link === option) link.setAttribute('aria-current', 'true');
+        else link.removeAttribute('aria-current');
+      });
+      if (keepPlaying) player.play().catch(() => {});
+    }
+    const pageUrl = new URL(location.href);
+    const requested = pageUrl.searchParams.get('format');
+    const startVertical = requested === 'vertical' ||
+      (!requested && matchMedia('(max-width: 640px) and (orientation: portrait)').matches);
+    if (startVertical) selectFormat(options[1]);
+    options.forEach(option => {
+      option.addEventListener('click', event => {
+        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        selectFormat(option);
+        pageUrl.searchParams.set('format', option.dataset.format);
+        history.replaceState(null, '', pageUrl);
+      });
+    });
+  </script>
+</body>
+</html>

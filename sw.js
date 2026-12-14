@@ -1,5 +1,5 @@
 // Code cache: bumped on each deploy via bump_sw.sh (triggers RELOAD notification)
-const CACHE = 'hina-202612141417';
+const CACHE = 'hina-202612150013';
 // Music cache: stable across deployments (mp3 / covers / Suno CDN images survive bumps)
 const CACHE_MUSIC = 'hina-music-v1';
 
@@ -86,8 +86,8 @@ self.addEventListener('fetch', event => {
   // 音楽 mp3 はSW介入しない（ネイティブのRangeで安定再生）
   // 旧実装はRange時に全体DL→sliceしていたため、Androidで大きいファイルが
   // audio要素のタイムアウトを超えてerror→自動スキップを誘発していた
-  // 対象: /music/ 本体・/dousoukai/audio/ 同窓会BGM など全mp3
-  if (url.pathname.endsWith('.mp3')) return;
+  // 対象は音楽のMP3とミュージックビデオのMP4。
+  if (/\.(?:mp3|mp4)$/i.test(url.pathname)) return;
 
   // ジャケ画像・Suno CDN → 安定キャッシュ（Range無関係）
   const isCoverLike = url.pathname.startsWith('/covers/')

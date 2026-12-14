@@ -40,6 +40,8 @@ const enriched = songs.map(s => ({
     embed_url: `https://suno.com/embed/${s.sunoId}`,
     lyrics_text: s.lyricsText || '',
   } : {}),
+  ...(s.artist ? { artist: s.artist } : {}),
+  ...(s.mv ? { mv_url: new URL(s.mv, BASE).href } : {}),
   cover: s.cover,
   cover_url: s.cover.startsWith('http') ? s.cover : `${BASE}/${s.cover}`,
   genre: s.genre,
