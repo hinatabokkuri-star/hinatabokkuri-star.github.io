@@ -1,5 +1,5 @@
 // Code cache: bumped on each deploy via bump_sw.sh (triggers RELOAD notification)
-const CACHE = 'hina-202612150013';
+const CACHE = 'hina-202612150018';
 // Music cache: stable across deployments (mp3 / covers / Suno CDN images survive bumps)
 const CACHE_MUSIC = 'hina-music-v1';
 
@@ -13,6 +13,12 @@ self.addEventListener('activate', event => {
           .filter(k => k.startsWith('hina-') && k !== CACHE && k !== CACHE_MUSIC)
           .map(k => caches.delete(k))
       ))
+      // Remove the retired version of Hyakki Yako Emaki from the legacy media cache.
+      .then(() => caches.open(CACHE_MUSIC))
+      .then(cache => Promise.all([
+        cache.delete('/covers/hyakki_yakou.jpg'),
+        cache.delete('/music/hyakki_yakou.mp3'),
+      ]))
       .then(() => self.clients.claim())
       .then(() => self.clients.matchAll({ type: 'window' }))
       .then(clients => clients.forEach(c => c.postMessage({ type: 'RELOAD', version: CACHE })))
