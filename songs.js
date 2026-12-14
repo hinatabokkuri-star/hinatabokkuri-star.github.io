@@ -469,6 +469,7 @@
       "sunoId": "612068ba-8927-4220-b291-048b713d52e6",
       "duration": 217.88,
       "cover": "covers/hanpaku_saki_no_haru-20261214.png",
+      "badgePosition": "bottom-right",
       "genre": "pop",
       "bpm": 187,
       "comment": "君のいない四月。前髪を直すふりをやめて、たった十センチの空を越えた。半拍先に、僕から「おはよう」。ピアノとシンセが駆ける青春ポップ。",

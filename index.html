@@ -1433,6 +1433,7 @@
     box-shadow: 0 10px 30px rgba(255,90,138,0.25);
   }
   .featured-card .cover {
+    position: relative;
     aspect-ratio: 1/1;
     background: #000 center/cover no-repeat;
   }
@@ -1446,6 +1447,9 @@
     border-radius: 999px;
     font-weight: 700;
     letter-spacing: 0.05em;
+  }
+  .featured-card .badge-bottom-right {
+    inset: auto 8px 8px auto;
   }
   .featured-card .meta {
     padding: 0.7rem 0.9rem;
@@ -2122,7 +2126,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="audioB" preload="none" playsinline></audio>
 
-<script src="songs.js?v=hanpaku-saki-no-haru-20261214-1"></script>
+<script src="songs.js?v=hanpaku-saki-no-haru-20261214-2"></script>
 <script src="suno-player.js?v=suno-lyrics-20261009-1"></script>
 <script>
 const SONGS = window.HB_SONGS || [];
@@ -3286,8 +3290,9 @@ function renderFeatured() {
   const latest = SONGS.slice(-4).reverse();
   featuredRow.innerHTML = latest.map(s => `
     <div class="featured-card" data-file="${s.file}">
-      <span class="badge">NEW</span>
-      <div class="cover" style="background-image: url('${s.cover}')"></div>
+      <div class="cover" style="background-image: url('${s.cover}')">
+        <span class="badge${s.badgePosition === 'bottom-right' ? ' badge-bottom-right' : ''}">NEW</span>
+      </div>
       <div class="meta">
         <div class="ft-title">${s.title}</div>
         <div class="ft-sub">${s.comment}</div>
@@ -3323,8 +3328,9 @@ function renderDailyPick() {
   const container = document.getElementById('dailyPick');
   container.innerHTML = picks.map(s => `
     <div class="featured-card" data-file="${s.file}">
-      <span class="badge" style="background:var(--cyan);color:#000;">PICK</span>
-      <div class="cover" style="background-image: url('${s.cover}')"></div>
+      <div class="cover" style="background-image: url('${s.cover}')">
+        <span class="badge${s.badgePosition === 'bottom-right' ? ' badge-bottom-right' : ''}" style="background:var(--cyan);color:#000;">PICK</span>
+      </div>
       <div class="meta">
         <div class="ft-title">${s.title}</div>
         <div class="ft-sub">${s.comment}</div>
