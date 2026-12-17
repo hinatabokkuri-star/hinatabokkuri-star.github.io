@@ -94,3 +94,26 @@ test('the lyric card holds through breathing pauses and clears for real instrume
   assert.equal(nodes.findIndex(node => node.classes.has('active')), -1);
   assert.equal(context.npLyricInline.innerHTML, '♪ 後奏');
 });
+
+test('timed blank LRC lines release the highlight without adding a lyric or shifting later cues', () => {
+  const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+  const parser = html.slice(html.indexOf('function parseLRC('), html.indexOf('const grid = document.getElementById'));
+  const updater = html.slice(html.indexOf('function updateLyric(t) {'), html.indexOf('// Search input'));
+  const ctx = {
+    npLyricsFull: { querySelectorAll: () => [] }, npLyricInline: {},
+    np: { classList: { contains: () => false } }, audio: {}, sunoAudio: {},
+    renderRuby: text => text, lastLyricIndex: -2,
+  };
+  vm.runInNewContext(parser + updater, ctx);
+  ctx.parsedLyrics = ctx.parseLRC(
+    '[00:00.00]\n[01:45.87]はじめて　コメントが返ってきた\n[01:49.17]\n[01:50.32]よくないよ\n[01:51.32]じゃあ、かわってあげる',
+    [109.172, 111.287, 114.015]
+  );
+  assert.equal(ctx.parsedLyrics.length, 3);
+  assert.equal(ctx.parsedLyrics[1].end, 111.287);
+  for (const [time, text] of [[109, 'はじめて　コメントが返ってきた'], [109.7, '♪ 間奏'],
+    [110.5, 'よくないよ'], [111.3, 'よくないよ'], [112, 'じゃあ、かわってあげる'], [115, '♪ 後奏']]) {
+    ctx.updateLyric(time);
+    assert.equal(ctx.npLyricInline.innerHTML, text);
+  }
+});

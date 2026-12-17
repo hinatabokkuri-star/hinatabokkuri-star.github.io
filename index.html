@@ -1181,7 +1181,7 @@
   .mv-thumb::before {
     content: '▶';
     position: absolute;
-    top: 50%; left: 50%;
+    top: var(--play-y, 50%); left: 50%;
     transform: translate(-50%, -50%);
     font-size: 1.35rem;
     color: #fff;
@@ -1412,6 +1412,10 @@
     scroll-snap-align: start;
   }
   .featured-row .featured-card .ft-title { font-size: 0.8rem; }
+  #featuredRow .featured-card:has(.featured-mv-link) .ft-title {
+    white-space: normal;
+    text-wrap: balance;
+  }
   .featured-row .featured-card .ft-sub {
     font-size: 0.65rem;
     -webkit-line-clamp: 1;
@@ -1790,6 +1794,14 @@
 
   <h2 id="music-videos" class="section-title">🎬 Music Videos</h2>
   <div class="mv-row">
+    <a class="mv-card mv-card-link" href="mv/like-kawatte-ageru/">
+      <span class="mv-thumb" style="background-image: url('mv/like-kawatte-ageru/poster.jpg'); --play-y: 86%"></span>
+      <span class="mv-meta">
+        <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span></span>
+        <span class="mv-title">Like －じゃあ、かわってあげる－</span>
+        <span class="mv-comment">二枚目の自分に、「いいね」を押してはいけない。</span>
+      </span>
+    </a>
     <a class="mv-card mv-card-link" href="mv/kyoto-north-night/">
       <span class="mv-thumb" style="background-image: url('covers/kyoto-north-night.jpg')"></span>
       <span class="mv-meta">
@@ -2145,7 +2157,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="audioB" preload="none" playsinline></audio>
 
-<script src="songs.js?v=hanpaku-saki-no-haru-20261214-2"></script>
+<script src="songs.js?v=like-kawatte-ageru-20261217"></script>
 <script src="suno-player.js?v=suno-lyrics-20261009-1"></script>
 <script>
 const SONGS = window.HB_SONGS || [];
@@ -2286,14 +2298,20 @@ function renderRuby(text) {
 
 function parseLRC(text, ends = []) {
   if (!text) return [];
-  const lines = text.split('\n').map(line => {
+  const lines = [];
+  for (const line of text.split('\n')) {
     const m = line.match(/^\[(\d+):(\d+(?:\.\d+)?)\](.*)$/);
-    if (!m) return null;
+    if (!m) continue;
     const t = parseInt(m[1]) * 60 + parseFloat(m[2]);
     const txt = m[3].trim();
-    if (!txt || txt.startsWith('[')) return null;
-    return { time: t, text: txt };
-  }).filter(Boolean);
+    // An explicitly timed blank line ends the previous lyric, even during a short pause.
+    if (!txt) {
+      const prev = lines[lines.length - 1];
+      if (prev && t >= prev.time) prev.clearAt = t;
+    } else if (!txt.startsWith('[')) {
+      lines.push({ time: t, text: txt });
+    }
+  }
   return lines.map((line, index) => Number.isFinite(ends[index]) && ends[index] >= line.time
     ? { ...line, end: ends[index] } : line);
 }
@@ -3843,7 +3861,8 @@ function updateLyric(t) {
       const cue = parsedLyrics[i];
       const next = parsedLyrics[i + 1];
       const instrumentalGap = Number.isFinite(cue.end) && (!next || next.time - cue.end >= 3);
-      if (!instrumentalGap || t < cue.end) activeIdx = i;
+      const end = cue.clearAt ?? (instrumentalGap ? cue.end : Infinity);
+      if (t < end) activeIdx = i;
       break;
     }
   }
