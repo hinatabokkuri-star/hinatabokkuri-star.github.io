@@ -1,5 +1,5 @@
 // Code cache: bumped on each deploy via bump_sw.sh (triggers RELOAD notification)
-const CACHE = 'hina-202612201131';
+const CACHE = 'hina-202612201424';
 // Music cache: stable across deployments (mp3 / covers / Suno CDN images survive bumps)
 const CACHE_MUSIC = 'hina-music-v1';
 
@@ -16,6 +16,9 @@ self.addEventListener('activate', event => {
       // Remove retired recordings and cover art from the media cache.
       .then(() => caches.open(CACHE_MUSIC))
       .then(cache => Promise.all([
+        cache.delete('/covers/like-kawatte-ageru.jpg'),
+        cache.delete('/covers/hyakki-kage.jpg'),
+        cache.delete('/covers/houkago-no-kinchiten.jpg'),
         cache.delete('/covers/hyakki_yakou.jpg'),
         cache.delete('/music/hyakki_yakou.mp3'),
         cache.delete('/covers/oku_e_oku_e.jpg'),
