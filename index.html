@@ -1308,6 +1308,11 @@
   .tile-like.liked { opacity: 1; }
   .tile-like.liked { color: var(--pink); background: rgba(255,90,138,0.2); }
   .tile-like:hover { transform: scale(1.15); }
+  /* Percentage margins follow the square cover width, independent of the text below it. */
+  .grid .tile[data-badge-position="below-title"] .tile-like {
+    top: 0;
+    margin-top: 26%;
+  }
 
   /* Recently played horizontal row */
   .recent-row {
@@ -2446,6 +2451,7 @@ function render() {
     const tile = document.createElement('div');
     tile.className = 'tile';
     tile.dataset.file = s.file;
+    if (s.badgePosition) tile.dataset.badgePosition = s.badgePosition;
     const liked = isLiked(s.file);
     tile.innerHTML = `
       <button class="tile-like ${liked ? 'liked' : ''}" aria-label="お気に入り" title="お気に入り">${liked ? '❤️' : '🤍'}</button>
