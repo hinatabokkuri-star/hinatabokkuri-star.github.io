@@ -50,7 +50,7 @@ test('MV and song player use the same data revision and distinct inline and down
   const rev = home.match(/src="songs\.js\?v=([^"]+)"/)[1];
   assert.ok(mv.includes('../../songs.js?v=' + rev));
   assert.ok(mv.includes('../../?play=' + slug));
-  assert.match(mv, /<video[^>]+controls[^>]+playsinline[^>]+poster="glance.webp"/);
+  assert.match(mv, /<video[^>]+controls[^>]+playsinline[^>]+preload="none"[^>]+poster="glance.webp"/);
   const hash = mv.match(/yoteigai-no-ao-1080p-([a-f0-9]{12})\.mp4/)[1];
   assert.ok(read('mv/downloads.js').includes(slug + '-' + hash + '.mp4'));
   assert.ok(!mv.includes('downloads/mv/'));

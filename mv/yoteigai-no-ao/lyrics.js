@@ -3,6 +3,22 @@
   const root = document.querySelector('main');
   const sheet = document.getElementById('lyrics');
   const video = document.getElementById('film');
+  const startFilm = document.querySelector('.start');
+  // The cover remains a local still until a deliberate play or lyric seek.
+  function nativeControls() {
+    startFilm.hidden = true;
+    video.controls = true;
+  }
+  video.addEventListener('play', nativeControls, { once: true });
+  video.addEventListener('error', nativeControls, { once: true });
+  if (video.paused && !video.error) {
+    video.controls = false;
+    startFilm.hidden = false;
+    startFilm.addEventListener('click', () => {
+      nativeControls();
+      video.play().catch(nativeControls);
+    }, { once: true });
+  }
   const lines = document.getElementById('lines');
   const show = document.querySelector('.words');
   const hide = document.querySelector('.dismiss');

@@ -84,7 +84,12 @@ main::before {
   background: radial-gradient(ellipse 49% 29% at 75% 100%, #001d46b0, transparent);
   z-index: -1;
 }
-.frame { background: #08294e; border-radius: 18px; box-shadow: 0 0 0 1px #ffffff4a, 0 22px 60px #032b5963; overflow: hidden; }
+.frame { position: relative; background: #08294e; border-radius: 18px; box-shadow: 0 0 0 1px #ffffff4a, 0 22px 60px #032b5963; overflow: hidden; }
+.start { position: absolute; inset: 0; display: grid; justify-items: center; align-items: end; padding-bottom: 16%; background: linear-gradient(transparent 54%,#0524466b); }
+.start:focus-visible { outline-offset: -5px; border-radius: inherit; }
+.start svg { width: clamp(48px, 20%, 78px); height: auto; stroke: white; stroke-width: 1.35; fill: #062f5780; transition: scale .2s, fill .2s; }
+.start path { stroke: none; fill: white; }
+.start:hover svg { scale: 1.06; fill: #093964cc; }
 video { display: block; width: 100%; height: auto; aspect-ratio: 9/16; object-fit: contain; }
 figcaption { display: flex; justify-content: space-between; align-items: center; font-size: .77rem; letter-spacing: .02em; text-shadow: 0 1px 8px #001934, 0 1px 3px #001934; }
 figcaption a { min-height: 42px; gap: .3rem; }
