@@ -455,6 +455,7 @@
   .np-progress:hover .np-scrub-tooltip { opacity: 1; }
 
   .np-lyrics-full {
+    --lyric-zoom: 1.15;
     margin: 1rem auto 0 auto;
     padding: 80px 0;
     max-height: 260px;
@@ -488,8 +489,16 @@
   }
   .np-lyrics-full .lyric-line.active {
     color: var(--amber);
-    transform: scale(1.15);
+    transform: scale(var(--lyric-zoom));
     opacity: 1;
+  }
+  @media (max-width: 560px) {
+    /* Wrap before scaling so the highlighted line fits without shifting the other rows. */
+    .np-lyrics-full .lyric-line {
+      width: calc(100% / var(--lyric-zoom));
+      padding-inline: 0.5rem;
+      text-wrap: balance;
+    }
   }
   .np-lyrics-full .lyric-line.past { opacity: 0.35; }
   .np-lyrics-full .lyric-line:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
@@ -1671,6 +1680,7 @@
   /* Footer */
   .pager {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     gap: 0.5rem;
@@ -1690,6 +1700,16 @@
   .pager-btn.active { border-color: var(--amber); color: var(--amber); font-weight: 700; }
   .pager-btn:disabled { opacity: 0.3; cursor: default; }
   .pager-info { font-size: 0.78rem; color: var(--text-dim); padding: 0 0.5rem; }
+  @media (max-width: 560px) {
+    .pager { gap: 0.375rem 0.25rem; }
+    .pager-btn {
+      flex: 1 0 1.6rem;
+      max-width: 2.375rem;
+      min-height: 2.375rem;
+      padding-inline: 0.15rem;
+    }
+    .pager-info { flex-basis: 100%; text-align: center; }
+  }
   .site-footer {
     margin-top: 3rem;
     padding-top: 2rem;
