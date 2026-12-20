@@ -1159,7 +1159,14 @@
     flex-direction: column;
     min-height: 0;
   }
-  .mv-card-link { color: inherit; text-decoration: none; }
+  .mv-card-link {
+    display: flex;
+    flex-direction: column;
+    flex: 1 0 auto;
+    color: inherit;
+    text-decoration: none;
+  }
+  .mv-card-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
   .mv-card-link .mv-title, .mv-card-link .mv-comment { display: block; }
   .featured-card .featured-mv-link { display: inline-block; margin-top: .45rem; color: var(--cyan); font-size: .76rem; }
   .mv-card:hover { transform: translateY(-3px); border-color: var(--pink); }
@@ -1728,6 +1735,8 @@
     .np-btn { width: 30px; height: 30px; }
   }
 </style>
+<link rel="stylesheet" href="mv/downloads.css?v=20261220">
+<script defer src="mv/downloads.js?v=20261220"></script>
 </head>
 <body>
 <a href="#songs" class="skip-link">コンテンツへスキップ</a>
@@ -1794,38 +1803,50 @@
 
   <h2 id="music-videos" class="section-title">🎬 Music Videos</h2>
   <div class="mv-row">
-    <a class="mv-card mv-card-link" href="mv/houkago-no-kinchiten/">
-      <span class="mv-thumb" style="background-image: url('mv/houkago-no-kinchiten/poster.jpg'); --play-y: 86%"></span>
-      <span class="mv-meta">
-        <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span></span>
-        <span class="mv-title">放課後の近地点</span>
-        <span class="mv-comment">敵機から、放課後の返事がきた。</span>
-      </span>
-    </a>
-    <a class="mv-card mv-card-link" href="mv/like-kawatte-ageru/">
-      <span class="mv-thumb" style="background-image: url('mv/like-kawatte-ageru/poster.jpg'); --play-y: 86%"></span>
-      <span class="mv-meta">
-        <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span></span>
-        <span class="mv-title">Like －じゃあ、かわってあげる－</span>
-        <span class="mv-comment">二枚目の自分に、「いいね」を押してはいけない。</span>
-      </span>
-    </a>
-    <a class="mv-card mv-card-link" href="mv/kyoto-north-night/">
-      <span class="mv-thumb" style="background-image: url('covers/kyoto-north-night.jpg')"></span>
-      <span class="mv-meta">
-        <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span></span>
-        <span class="mv-title">京都の夜は、北ほど深い</span>
-        <span class="mv-comment">午前二時、京都・北山。消えたはずの客が、後部座席で行き先を告げる。</span>
-      </span>
-    </a>
-    <a class="mv-card mv-card-link" href="mv/hyakki-kage/">
-      <span class="mv-thumb" style="background-image: url('mv/hyakki-kage/poster-vertical.jpg')"></span>
-      <span class="mv-meta">
-        <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦・横</span></span>
-        <span class="mv-title">百鬼夜行絵巻 〜あしたも、影かして〜</span>
-        <span class="mv-comment">雨の町から逃げ出した影と、一つ目の番傘。</span>
-      </span>
-    </a>
+    <article class="mv-card">
+      <a class="mv-card-link" href="mv/houkago-no-kinchiten/">
+        <span class="mv-thumb" style="background-image: url('mv/houkago-no-kinchiten/poster.jpg'); --play-y: 86%"></span>
+        <span class="mv-meta">
+          <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span></span>
+          <span class="mv-title">放課後の近地点</span>
+          <span class="mv-comment">敵機から、放課後の返事がきた。</span>
+        </span>
+      </a>
+      <mv-download track="houkago-no-kinchiten"></mv-download>
+    </article>
+    <article class="mv-card">
+      <a class="mv-card-link" href="mv/like-kawatte-ageru/">
+        <span class="mv-thumb" style="background-image: url('mv/like-kawatte-ageru/poster.jpg'); --play-y: 86%"></span>
+        <span class="mv-meta">
+          <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span></span>
+          <span class="mv-title">Like －じゃあ、かわってあげる－</span>
+          <span class="mv-comment">二枚目の自分に、「いいね」を押してはいけない。</span>
+        </span>
+      </a>
+      <mv-download track="like-kawatte-ageru"></mv-download>
+    </article>
+    <article class="mv-card">
+      <a class="mv-card-link" href="mv/kyoto-north-night/">
+        <span class="mv-thumb" style="background-image: url('covers/kyoto-north-night.jpg')"></span>
+        <span class="mv-meta">
+          <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span></span>
+          <span class="mv-title">京都の夜は、北ほど深い</span>
+          <span class="mv-comment">午前二時、京都・北山。消えたはずの客が、後部座席で行き先を告げる。</span>
+        </span>
+      </a>
+      <mv-download track="kyoto-north-night"></mv-download>
+    </article>
+    <article class="mv-card">
+      <a class="mv-card-link" href="mv/hyakki-kage/">
+        <span class="mv-thumb" style="background-image: url('mv/hyakki-kage/poster-vertical.jpg')"></span>
+        <span class="mv-meta">
+          <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦・横</span></span>
+          <span class="mv-title">百鬼夜行絵巻 〜あしたも、影かして〜</span>
+          <span class="mv-comment">雨の町から逃げ出した影と、一つ目の番傘。</span>
+        </span>
+      </a>
+      <mv-download track="hyakki-kage"></mv-download>
+    </article>
     <div class="mv-card" data-yt="DnprZZdkIY4">
       <div class="mv-thumb" style="background-image: url('covers/kaguya_hime_tsuki_e_kaeru_mae_ni.jpg')"></div>
       <div class="mv-meta">
@@ -3305,6 +3326,11 @@ function renderAbout() {
     : `<a class="np-dl-btn" href="music/${s.file}" download="${s.title}.mp3">⬇ MP3 ダウンロード</a>`;
   const mvLink = s.mv ? `<a class="np-dl-btn" href="${s.mv}">▶ MVを観る</a>` : '';
   el.innerHTML = `<div>${s.comment || '（説明なし）'}</div>${meta ? `<div class="np-about-meta">${meta}</div>` : ''}${mediaLink}${mvLink}`;
+  if (s.mv) {
+    const download = document.createElement('mv-download');
+    download.setAttribute('track', s.file.replace(/\.mp3$/, ''));
+    el.append(download);
+  }
 }
 
 function renderQueue() {

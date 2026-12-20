@@ -97,7 +97,7 @@
       justify-self: end;
       margin: 0;
       width: 100%;
-      max-width: min(26rem, max(14rem, calc(56.25svh - 5rem)));
+      max-width: min(26rem, max(14rem, calc(56.25svh - 6.75rem)));
     }
     video {
       width: 100%;
@@ -122,7 +122,7 @@
       h1 { font-size: 5.5vw; }
       .story { font-size: clamp(.86rem, 1.88vw, 1rem); }
     }
-    @media (max-width: 800px) and (orientation: portrait), (max-width: 600px) {
+    @media (max-width: 800px) and (orientation: portrait), (max-width: 539px) {
       main {
         grid-template-columns: 1fr auto;
         grid-template-rows: auto auto 1fr;
@@ -134,14 +134,14 @@
       .back { font-size: .67rem; gap: .38rem; }
       .listen { padding: 0 .1rem 0 .5rem; color: var(--sky); font-size: .82rem; background: none; }
       .listen:hover { background: none; color: #fff; }
-      figure { justify-self: center; max-width: min(100%, max(13rem, calc(56.25svh - 4rem))); margin-top: .45rem; }
+      figure { justify-self: center; max-width: min(100%, max(13rem, calc(56.25svh - 6.15rem))); margin-top: .45rem; }
       .copy { text-align: center; align-self: start; padding: 1rem 0 0; }
       h1 { font-size: clamp(1.9rem, 8vw, 2.4rem); }
       .artist { margin-top: .5rem; font-size: .8rem; }
       .signal { width: 80%; margin: 1.25rem auto; }
       .story { font-size: clamp(.9rem, 4vw, 1.05rem); }
     }
-    @media (min-width: 601px) and (max-height: 610px) and (orientation: landscape) {
+    @media (min-width: 540px) and (max-height: 610px) and (orientation: landscape) {
       main {
         grid-template-columns: 1fr 40%;
         grid-template-rows: auto 1fr auto;
@@ -155,11 +155,14 @@
       .story { font-size: .87rem; line-height: 1.6; }
       .story p + p { margin-top: .44rem; }
       .listen { padding: .4rem 1rem; }
-      figure { max-width: max(9rem, calc(56.25svh - 2.15rem)); }
-      figcaption { justify-content: flex-end; }
+      figure { max-width: max(8rem, calc(56.25svh - 4.3rem)); }
+      figcaption { justify-content: flex-end; min-height: 0; }
+      figcaption a { min-height: 34px; font-size: .72rem; }
       figcaption span { display: none; }
     }
   </style>
+  <link rel="stylesheet" href="../downloads.css?v=20261220">
+  <script defer src="../downloads.js?v=20261220"></script>
 </head>
 <body>
   <main>
@@ -201,6 +204,7 @@
           <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3M4 3h9v9"/></svg>
         </a>
       </figcaption>
+      <mv-download track="houkago-no-kinchiten"></mv-download>
     </figure>
   </main>
 </body>

@@ -81,9 +81,12 @@
     }
     video[data-format="vertical"] { width: min(100%, 25rem, max(16rem, calc(68svh * .5625))); aspect-ratio: 9 / 16; }
     figcaption { margin-top: 1rem; color: #dfcdb7; }
+    figure { --mv-accent: #f6d398; }
     .fallback { margin-top: .6rem; font-size: .875rem; }
     [hidden] { display: none; }
   </style>
+  <link rel="stylesheet" href="../downloads.css?v=20261220">
+  <script defer src="../downloads.js?v=20261220"></script>
 </head>
 <body>
   <main>
@@ -105,6 +108,7 @@
         aria-label="百鬼夜行絵巻のミュージックビデオ、歌詞入り"></video>
       <figcaption>からん、ころん。雨の町で、付喪神の行列にもうひとつ足音がまぎれこむ。</figcaption>
       <p class="fallback" id="mv-error" role="status" hidden><a id="direct-video" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-16x9-b6a8874b76.mp4">動画を直接開く</a></p>
+      <mv-download track="hyakki-kage" format="wide"></mv-download>
     </figure>
   </main>
   <script>
@@ -128,6 +132,7 @@
       pendingTime = pendingTime ?? player.currentTime;
       fallback.hidden = true;
       directVideo.href = option.href;
+      document.querySelector('mv-download').setAttribute('format', option.dataset.format);
       player.dataset.format = option.dataset.format;
       player.poster = option.dataset.poster;
       player.src = option.href;
