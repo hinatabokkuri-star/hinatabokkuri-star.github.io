@@ -117,3 +117,28 @@ test('timed blank LRC lines release the highlight without adding a lyric or shif
     assert.equal(ctx.npLyricInline.innerHTML, text);
   }
 });
+
+test('放課後の近地点 keeps the tap exchange clear between the two sung passages', () => {
+  const root = path.join(__dirname, '..');
+  const context = { window: {} };
+  vm.runInNewContext(fs.readFileSync(path.join(root, 'songs.js'), 'utf8'), context);
+  const song = context.window.HB_SONGS.find(item => item.file === 'houkago-no-kinchiten.mp3');
+  const published = JSON.parse(fs.readFileSync(path.join(root, 'data/songs.json'), 'utf8'))
+    .songs.find(item => item.file === song.file);
+  const html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+  const parser = html.slice(html.indexOf('function parseLRC('), html.indexOf('const grid = document.getElementById'));
+  vm.runInNewContext(parser, context);
+  const cues = context.parseLRC(song.lyrics, song.lyricsEnds);
+  assert.equal(cues.length, 50);
+  assert.equal(published.lyrics_parsed.length, cues.length);
+  cues.forEach(({ time, text, end }, i) => {
+    assert.deepEqual(published.lyrics_parsed[i], { time, text, end });
+    assert.ok(time >= 0 && time < end && end <= song.duration);
+    if (i) assert.ok(time >= cues[i - 1].end - 1e-6);
+  });
+  assert.equal(cues[37].text, '指がきみを呼ぶ');
+  assert.equal(cues[37].clearAt, 124.096);
+  assert.equal(cues[38].time, 138.189);
+  assert.equal(cues[38].text, '会いたい　会いたい　ああ　いたんだ');
+  assert.equal(cues.at(-1).clearAt, 174.05);
+});
