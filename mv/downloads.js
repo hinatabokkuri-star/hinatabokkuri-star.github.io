@@ -3,6 +3,9 @@
 (() => {
   const base = 'https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/downloads/mv/';
   const files = {
+    'yoteigai-no-ao': [
+      { file: 'yoteigai-no-ao-ef60146fbac6.mp4', bytes: 97950351, name: '予定外の青_MV.mp4' },
+    ],
     'houkago-no-kinchiten': [
       { file: 'houkago-no-kinchiten-6fbf77b2f2a1.mp4', bytes: 145927373, name: '放課後の近地点_MV.mp4' },
     ],
