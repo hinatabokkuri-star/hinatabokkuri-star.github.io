@@ -1465,6 +1465,9 @@
   .featured-card .badge-bottom-right {
     inset: auto 8px 8px auto;
   }
+  .featured-card .badge-below-title {
+    top: 26%;
+  }
   .featured-card .meta {
     padding: 0.7rem 0.9rem;
   }
@@ -2186,7 +2189,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="audioB" preload="none" playsinline></audio>
 
-<script src="songs.js?v=houkago-no-kinchiten-20261220"></script>
+<script src="songs.js?v=jackets-20261220"></script>
 <script src="suno-player.js?v=suno-lyrics-20261009-1"></script>
 <script>
 const SONGS = window.HB_SONGS || [];
@@ -3363,7 +3366,7 @@ function renderFeatured() {
   featuredRow.innerHTML = latest.map(s => `
     <div class="featured-card" data-file="${s.file}">
       <div class="cover" style="background-image: url('${s.cover}')">
-        <span class="badge${s.badgePosition === 'bottom-right' ? ' badge-bottom-right' : ''}">NEW</span>
+        <span class="badge${s.badgePosition ? ' badge-' + s.badgePosition : ''}">NEW</span>
       </div>
       <div class="meta">
         <div class="ft-title">${s.title}</div>
@@ -3403,7 +3406,7 @@ function renderDailyPick() {
   container.innerHTML = picks.map(s => `
     <div class="featured-card" data-file="${s.file}">
       <div class="cover" style="background-image: url('${s.cover}')">
-        <span class="badge${s.badgePosition === 'bottom-right' ? ' badge-bottom-right' : ''}" style="background:var(--cyan);color:#000;">PICK</span>
+        <span class="badge${s.badgePosition ? ' badge-' + s.badgePosition : ''}" style="background:var(--cyan);color:#000;">PICK</span>
       </div>
       <div class="meta">
         <div class="ft-title">${s.title}</div>

@@ -445,7 +445,8 @@
     {
       "title": "百鬼夜行絵巻 〜あしたも、影かして〜",
       "file": "hyakki-kage.mp3",
-      "cover": "covers/hyakki-kage.jpg",
+      "cover": "covers/hyakki-kage.jpg?v=7d21ce8a6e64",
+      "badgePosition": "below-title",
       "artist": "ひなたぼっくり",
       "genre": "soundtrack",
       "bpm": 142,
@@ -564,7 +565,7 @@
     {
       title: 'Like －じゃあ、かわってあげる－',
       file: 'like-kawatte-ageru.mp3',
-      cover: COVER('like-kawatte-ageru'),
+      cover: COVER('like-kawatte-ageru') + '?v=61e3fda21907',
       artist: 'ひなたぼっくり',
       genre: 'experimental',
       bpm: 120,
@@ -643,7 +644,7 @@
     {
       title: '放課後の近地点',
       file: 'houkago-no-kinchiten.mp3',
-      cover: COVER('houkago-no-kinchiten'),
+      cover: COVER('houkago-no-kinchiten') + '?v=52bbb7a62102',
       artist: 'ひなたぼっくり',
       genre: 'rock',
       bpm: 164,
