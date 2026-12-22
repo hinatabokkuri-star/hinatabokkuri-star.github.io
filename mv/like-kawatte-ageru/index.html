@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0a131f">
+  <meta name="theme-color" content="#101c35">
   <title>Like －じゃあ、かわってあげる－｜ひなたぼっくり</title>
   <meta name="description" content="夜九時。きみと笑う写真の隣に、泣いているわたしがいた。SNSの「いいね」から始まる都市伝説。ひなたぼっくりの縦型アニメーションMV。">
   <link rel="icon" href="../../icons/icon-192.png" type="image/png">
@@ -18,178 +18,77 @@
   <meta property="og:image:alt" content="スマホを手にしたわたしと、窓の向こうで笑うもう一人のわたし">
   <meta property="og:url" content="https://hinatabokkuri-star.github.io/mv/like-kawatte-ageru/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../downloads.css?v=20261220">
+  <link rel="stylesheet" href="../scenery.css?v=20261222">
   <style>
     :root {
-      color-scheme: dark;
-      background: #0a131f;
-      color: #fff6e9;
-      font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-      --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", serif;
-      --muted: #c3cad1;
+      --base: #101c35;
+      --paper: #fff8f1;
+      --ink: #3d2339;
+      --sun: #ffbbbc;
+      --night: 15 24 50;
+      --sky: linear-gradient(157deg, #12152e, #303857 49%, #bf7881 99%);
+      --horizon: #333a5a;
+      --scene: url("/mv/like-kawatte-ageru/bridge.webp");
+      --position: center 46.9%;
+      --landscape-width: 96svh;
+      --side-position: 48%;
+      --mobile-position: center 35%;
+      --fade: 43%;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      min-height: 100svh;
-      background: radial-gradient(ellipse at 84% 16%, #82513e55, transparent 48%),
-                  radial-gradient(ellipse at 16% 76%, #14435763, transparent 56%);
-    }
-    main {
-      margin: auto;
-      max-width: 68rem;
-      padding: max(1.25rem, env(safe-area-inset-top)) clamp(1.25rem, 6vw, 4.5rem)
-               max(1.25rem, env(safe-area-inset-bottom));
-      display: grid;
-      grid-template-columns: 1fr minmax(0, 26rem);
-      grid-template-rows: 1fr auto 1fr;
-      grid-template-areas: 'back film' 'text film' 'listen film';
-      column-gap: clamp(1.5rem, 6vw, 6rem);
-      min-height: 100svh;
-      align-items: center;
-      align-content: center;
-    }
-    a { color: inherit; text-underline-offset: .25em; }
-    a:focus-visible, video:focus-visible { outline: 2px solid #ffb398; outline-offset: 5px; }
-    a:hover { color: white; }
-    .back, .listen, figcaption a {
-      display: inline-flex;
-      align-items: center;
-      gap: .6rem;
-      min-height: 44px;
-      text-decoration: none;
-      justify-self: start;
-    }
-    .back {
-      grid-area: back;
-      align-self: start;
-      font: 600 .72rem/1.2 Arial, sans-serif;
-      letter-spacing: .11em;
-      color: var(--muted);
-    }
-    .listen {
-      grid-area: listen;
-      padding: .8rem 1.35rem;
-      align-self: start;
-      margin-top: .65rem;
-      border-radius: 2rem;
-      background: #fff2e0;
-      color: #122130;
-      font-size: .93rem;
-      font-weight: 700;
-    }
-    .listen:hover { background: #ffdfbb; color: #0b1320; }
-    .copy { grid-area: text; padding-block: 1.65rem; }
-    h1 { margin: 0; font-family: var(--serif); font-weight: 500; }
+    h1 { font-weight: 600; }
     .word {
-      position: relative;
       display: table;
-      font: italic clamp(6rem, 10.8vw, 9.3rem)/1 "Times New Roman", serif;
+      font: italic min(33cqi, 16svh, 10.8rem)/.92 "Times New Roman", serif;
       letter-spacing: -.055em;
       margin-left: -.03em;
     }
-    .heart { position: absolute; width: .222em; height: .222em; left: .603em; top: .127em; }
-    .subtitle { font-size: clamp(1.12rem, 2vw, 1.56rem); letter-spacing: .045em; }
-    .byline { font-size: .84rem; color: var(--muted); letter-spacing: .085em; margin: 1rem 0 0; }
-    .story { margin: 2.65rem 0 0; font: 500 clamp(1rem, 1.5vw, 1.17rem)/2 var(--serif); letter-spacing: .055em; }
-    .story p { margin: 0; }
-    .story p + p { margin-top: 1.2em; }
-    .warning { color: #ffd9bf; }
-    figure {
-      --mv-accent: #ffdfbb;
-      grid-area: film;
-      width: 100%;
-      max-width: min(26rem, max(15rem, calc(56.25svh - 6.75rem)));
-      justify-self: end;
-      margin: 0;
+    .heart { width: .222em; height: .222em; left: .603em; top: .087em; stroke: none; fill: #ff5468; }
+    .subtitle { color: #ffceca; }
+    @media (min-width: 741px) and (max-height: 990px) {
+      .story { font-size: clamp(.94rem, 1.4vw, 1.12rem); line-height: 1.72; }
     }
-    video {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 16;
-      border-radius: .7rem;
-      background: #08101c;
-      box-shadow: 0 1.35rem 4.5rem #0007, 0 0 0 1px #f6dcc330;
-    }
-    figcaption {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: .78rem;
-      letter-spacing: .035em;
-    }
-    figcaption a { gap: .25rem; white-space: nowrap; }
-    @media (max-width: 780px) and (orientation: portrait), (max-width: 539px) {
-      main {
-        grid-template-columns: 1fr auto;
-        grid-template-rows: auto auto 1fr;
-        grid-template-areas: 'back listen' 'film film' 'text text';
-        max-width: 30rem;
-        column-gap: .25rem;
-        padding: max(.5rem, env(safe-area-inset-top)) .9rem max(1.5rem, env(safe-area-inset-bottom));
-      }
-      .back { font-size: .67rem; gap: .35rem; }
-      .listen { margin: 0; font-size: .81rem; padding: 0 .15rem 0 .7rem; color: #ffe4c7; background: none; }
-      .listen:hover { color: white; background: none; }
-      figure { justify-self: center; max-width: min(100%, max(13rem, calc(56.25svh - 6.15rem))); margin-top: .45rem; }
-      .copy { padding: .75rem 0 0; text-align: center; align-self: start; }
-      .word { display: inline; font-size: 1.6rem; margin-right: .1em; }
-      .heart { display: none; }
-      .subtitle { font-size: 1rem; letter-spacing: .025em; }
-      .byline { margin-top: .5rem; }
-      .story { margin-top: 1.6rem; font-size: .94rem; }
-    }
-    @media (min-width: 540px) and (max-height: 610px) and (orientation: landscape) {
-      main {
-        grid-template-columns: 1fr 36%;
-        grid-template-rows: auto 1fr auto;
-        padding-block: .5rem;
-        column-gap: 1rem;
-      }
-      figure { max-width: max(8rem, calc(56.25svh - 4.3rem)); }
-      .word { font-size: clamp(3.25rem, 16svh, 5.5rem); }
-      .copy { padding-block: .5rem; }
-      .byline { margin-top: .35rem; }
-      .story { margin: .8rem 0 0; font-size: .87rem; line-height: 1.65; }
-      .story p + p { margin-top: .5rem; }
-      .listen { padding: .4rem 1rem; margin-top: 0; }
-      figcaption { justify-content: flex-end; min-height: 0; }
-      figcaption a { min-height: 34px; font-size: .72rem; }
-      figcaption span { display: none; }
+    .story span { color: #ffd7c4; }
+    /* The two faces share a 3:4 illustration. The movie itself is already 9:16. */
+    video:not([controls]) { object-fit: cover; }
+    @media (max-width: 740px) and (orientation: portrait), (max-width: 560px) {
+      .word { margin: auto; font-size: min(16vw, 7svh, 5rem); }
+      .copy + figure { width: min(100%, max(9.5rem, calc(53svh - 10.75rem))); }
     }
   </style>
-  <link rel="stylesheet" href="../downloads.css?v=20261220">
   <script defer src="../downloads.js?v=20261220"></script>
+  <script defer src="../embed.js?v=20261222"></script>
 </head>
-<body>
+<body class="portrait-scene">
   <main>
-    <a class="back" href="../../#music-videos">
-      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
-      HINATA AI MUSIC
-    </a>
-    <div class="copy">
-      <h1><span class="word">Like<svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="#ff4d5e"><path d="M12 22C9 19 1 14 1 7.7 1 2 8 0 12 5c4-5 11-3 11 2.7C23 14 15 19 12 22Z"/></svg></span> <span class="subtitle">－じゃあ、かわってあげる－</span></h1>
-      <p class="byline">ひなたぼっくり</p>
-      <div class="story">
-        <p>夜九時。きみと笑う写真の隣に、<br>泣いているわたしがいた。</p>
-        <p class="warning">二枚目の自分に、<br>「いいね」を押してはいけない。</p>
-      </div>
-    </div>
-    <a class="listen" href="../../?play=like-kawatte-ageru">
-      <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M3 16v-4a9 9 0 1 1 18 0v4"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
-      楽曲を聴く
-    </a>
-    <figure>
-      <video controls playsinline preload="metadata" width="1080" height="1920" poster="poster.jpg"
-        src="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/like-kawatte-ageru/like-kawatte-ageru-1080p-398932e00f25.mp4"
-        aria-label="Like －じゃあ、かわってあげる－ 歌詞入りミュージックビデオ"></video>
-      <figcaption>
-        <span>MV　·　歌詞入り</span>
-        <a href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/like-kawatte-ageru/like-kawatte-ageru-1080p-398932e00f25.mp4">動画を直接開く
-          <svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.35"><path d="M3 13 13 3M4 3h9v9"/></svg>
+    <nav aria-label="ミュージックビデオ一覧">
+      <a href="../../#music-videos" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>HINATA AI MUSIC
+      </a>
+    </nav>
+    <section class="copy" aria-labelledby="title">
+      <h1 id="title"><span class="word">Like<svg class="heart" aria-hidden="true" viewBox="0 0 24 24" fill="#ff4d5e"><path d="M12 22C9 19 1 14 1 7.7 1 2 8 0 12 5c4-5 11-3 11 2.7C23 14 15 19 12 22Z"/></svg></span> <span class="subtitle">－じゃあ、かわってあげる－</span></h1>
+      <p class="artist">ひなたぼっくり</p>
+      <p class="story">夜九時。きみと笑う写真の隣に、<br>泣いているわたしがいた。<br><span>二枚目の自分に、<br>「いいね」を押してはいけない。</span></p>
+      <div class="actions">
+        <a href="../../?play=like-kawatte-ageru" class="listen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 1 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
+          楽曲を聴く
         </a>
+      </div>
+    </section>
+    <figure>
+      <div class="frame">
+        <video id="mv" playsinline preload="none" width="1080" height="1920" poster="window.webp"
+          aria-label="Like －じゃあ、かわってあげる－　歌詞入りミュージックビデオ"></video>
+        <a class="start" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/like-kawatte-ageru/like-kawatte-ageru-1080p-398932e00f25.mp4" aria-label="LikeのMVを再生">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="M25 20 41 30 25 40Z"/></svg>
+        </a>
+        <p class="play-error" role="status" hidden>読み込めませんでした。もう一度再生するか、動画を直接開いてください。</p>
+      </div>
+      <figcaption>
+        <span>歌詞入り　·　3:53</span>
+        <a id="direct-video" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/like-kawatte-ageru/like-kawatte-ageru-1080p-398932e00f25.mp4">動画を直接開く<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M5 3h10v10"/></svg></a>
       </figcaption>
       <mv-download track="like-kawatte-ageru"></mv-download>
     </figure>

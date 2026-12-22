@@ -2,10 +2,11 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101119">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c2332">
   <title>百鬼夜行絵巻 〜あしたも、影かして〜｜ひなたぼっくり</title>
   <meta name="description" content="雨の町を歩く付喪神たちの数え歌。ひなたぼっくりのMVを縦・横の両方で。">
+  <link rel="icon" href="../../icons/icon-192.png" type="image/png">
   <link rel="canonical" href="https://hinatabokkuri-star.github.io/mv/hyakki-kage/">
   <meta property="og:type" content="video.other">
   <meta property="og:title" content="百鬼夜行絵巻 〜あしたも、影かして〜">
@@ -13,149 +14,120 @@
   <meta property="og:image" content="https://hinatabokkuri-star.github.io/mv/hyakki-kage/poster-wide.jpg">
   <meta property="og:url" content="https://hinatabokkuri-star.github.io/mv/hyakki-kage/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../downloads.css?v=20261220">
+  <link rel="stylesheet" href="../scenery.css?v=20261222">
   <style>
+    @font-face {
+      font-family: "Yuji Syuku Title";
+      src: url("yuji-title.woff") format("woff");
+      font-display: swap;
+    }
     :root {
-      color-scheme: dark;
-      color: #f6ecdc;
-      background: #101119;
-      font-family: "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
-      line-height: 1.65;
-    }
-    * { box-sizing: border-box; }
-    body {
-      min-height: 100svh;
-      margin: 0;
-      background: radial-gradient(ellipse at 50% -10%, #3a251b, #101119 65%);
-    }
-    main { max-width: 1120px; margin: auto; padding: 1.35rem clamp(1rem, 4vw, 3rem) 3rem; }
-    a { color: inherit; text-underline-offset: .28em; }
-    :is(a, button, video):focus-visible { outline: 2px solid #ffd086; outline-offset: 4px; }
-    .back { color: #e3ccac; font-size: .875rem; }
-    header {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: .8rem 1.5rem;
-      margin: clamp(1.45rem, 4vw, 2.5rem) 0 1.1rem;
+      --base: #0c2332;
+      --paper: #fff6e3;
+      --ink: #412519;
+      --sun: #ffd28a;
+      --night: 15 21 31;
+      --sky: linear-gradient(#091b2b, #134152 48%, #bc6630);
+      --horizon: #143540;
+      --scene: url("/mv/hyakki-kage/lanterns.webp");
+      --position: center 65%;
+      --mobile-position: 44% 61%;
+      --fade: 48%;
     }
     h1 {
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif CJK JP", serif;
-      font-size: clamp(2rem, 6vw, 3.8rem);
-      line-height: 1.15;
-      letter-spacing: .06em;
-      margin: 0;
+      font-family: "Yuji Syuku Title", var(--serif);
+      font-weight: 400;
+      font-size: min(16.65cqi, 11.5svh, 6.35rem);
+      letter-spacing: -.02em;
+      margin-left: -.08em;
     }
-    h1 span { display: block; font-size: .4em; letter-spacing: .04em; margin-top: .35em; }
-    .credit { color: #d8b992; font-size: .9rem; margin: .7rem 0 0; }
-    .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
-    .format-link, .music-link {
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid #765b48;
-      border-radius: 5px;
-      padding: .35rem .8rem;
-      text-decoration: none;
-      font-size: .875rem;
-      white-space: nowrap;
+    .gold { color: var(--sun); }
+    .gold svg { color: #ff8265; width: 104%; bottom: -.08em; }
+    .subtitle { font-size: .38em; letter-spacing: .08em; margin-top: .61em; }
+    .formats {
+      display: flex;
+      padding: 3px;
+      background: #091623bb;
+      border: 1px solid #ffeda880;
+      border-radius: 50px;
     }
-    .format-link:hover, .music-link:hover { border-color: #ffd18e; }
-    .format-link[aria-current="true"] {
-      background: #f6d398;
-      border-color: #f6d398;
-      color: #26180f;
-      font-weight: bold;
+    .formats a {
+      display: inline-grid;
+      place-items: center;
+      border-radius: inherit;
+      font-size: .85rem;
+      line-height: 1;
+      font-weight: 600;
+      min-height: 40px;
+      min-width: 4rem;
     }
-    figure { margin: 0; }
-    video {
-      display: block;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      margin-inline: auto;
-      border: 1px solid #684c37;
-      border-radius: 9px;
-      background: #080809;
-      box-shadow: 0 22px 65px #0008;
+    .formats a:hover { color: var(--sun); }
+    .formats [aria-current], .formats [aria-current]:hover {
+      background: var(--sun);
+      color: var(--ink);
+      text-shadow: none;
     }
-    video[data-format="vertical"] { width: min(100%, 25rem, max(16rem, calc(68svh * .5625))); aspect-ratio: 9 / 16; }
-    figcaption { margin-top: 1rem; color: #dfcdb7; }
-    figure { --mv-accent: #f6d398; }
-    .fallback { margin-top: .6rem; font-size: .875rem; }
-    [hidden] { display: none; }
+    video[data-format="wide"] { aspect-ratio: 16/9; }
+    video[data-format="wide"] + .start { padding-bottom: 5%; }
+    main:has(video[data-format="wide"]) figure { width: min(100%, calc(165svh - 10rem)); }
+    @media (min-width: 741px), (min-width: 561px) and (orientation: landscape) {
+      main:has(video[data-format="wide"]) {
+        max-width: 1660px;
+        grid-template-columns: minmax(0, 1fr) 58%;
+        column-gap: 3vw;
+        padding-inline: 4vw;
+      }
+      main:has(video[data-format="wide"]) .story { font-size: min(5.5cqi, 1.18rem); }
+    }
+    @media (max-width: 740px) and (orientation: portrait), (max-width: 560px) {
+      h1 { text-align: center; }
+      .subtitle { font-size: .42em; margin-top: .47em; }
+      .copy + figure { width: min(100%, max(9.25rem, calc(53svh - 10.9rem))); }
+      .formats a { min-height: 35px; min-width: 3.45rem; font-size: .78rem; }
+      main:has(video[data-format="wide"]) figure { align-self: center; }
+    }
   </style>
-  <link rel="stylesheet" href="../downloads.css?v=20261220">
   <script defer src="../downloads.js?v=20261220"></script>
+  <script defer src="../embed.js?v=20261222"></script>
 </head>
 <body>
   <main>
-    <a class="back" href="../../#music-videos">← HINATA AI MUSIC</a>
-    <header>
-      <div>
-        <h1>百鬼夜行絵巻<span>あしたも、影かして</span></h1>
-        <p class="credit">ひなたぼっくり　・　MV　・　2分20秒</p>
+    <nav aria-label="ミュージックビデオ一覧">
+      <a href="../../#music-videos" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>HINATA AI MUSIC
+      </a>
+    </nav>
+    <section class="copy" aria-labelledby="title">
+      <h1 id="title">百鬼夜行<span class="gold">絵巻<svg viewBox="0 0 112 20" aria-hidden="true"><path d="M2 15Q54 1 109 7M77 12l20-1" stroke-width="2.5"/></svg></span> <span class="subtitle">〜あしたも、影かして〜</span></h1>
+      <p class="artist">ひなたぼっくり</p>
+      <p class="story">からん、ころん。<br>雨の町で、付喪神の行列に<br>もうひとつ足音がまぎれこむ。</p>
+      <div class="actions">
+        <a href="../../?play=hyakki-kage" class="listen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 1 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
+          楽曲を聴く
+        </a>
+        <div class="formats" role="group" aria-label="画面の向き">
+          <a href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-9x16-63307d4477.mp4" data-format="vertical" data-poster="umbrella.webp" aria-current="true">縦版</a>
+          <a href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-16x9-b6a8874b76.mp4" data-format="wide" data-poster="umbrella-wide.webp">横版</a>
+        </div>
       </div>
-      <nav class="toolbar" aria-label="視聴方法">
-        <a class="format-link" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-16x9-b6a8874b76.mp4" data-format="wide" data-poster="poster-wide.jpg" aria-current="true">横版</a>
-        <a class="format-link" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-9x16-63307d4477.mp4" data-format="vertical" data-poster="poster-vertical.jpg">縦版</a>
-        <a class="music-link" href="../../?play=hyakki-kage">音楽版を聴く</a>
-      </nav>
-    </header>
+    </section>
     <figure>
-      <video id="mv" controls playsinline preload="metadata" data-format="wide"
-        poster="poster-wide.jpg" src="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-16x9-b6a8874b76.mp4"
-        aria-label="百鬼夜行絵巻のミュージックビデオ、歌詞入り"></video>
-      <figcaption>からん、ころん。雨の町で、付喪神の行列にもうひとつ足音がまぎれこむ。</figcaption>
-      <p class="fallback" id="mv-error" role="status" hidden><a id="direct-video" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-16x9-b6a8874b76.mp4">動画を直接開く</a></p>
-      <mv-download track="hyakki-kage" format="wide"></mv-download>
+      <div class="frame">
+        <video id="mv" data-format="vertical" playsinline preload="none" width="720" height="1280" poster="umbrella.webp"
+          aria-label="百鬼夜行絵巻 〜あしたも、影かして〜　歌詞入りミュージックビデオ"></video>
+        <a class="start" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-9x16-63307d4477.mp4" aria-label="百鬼夜行絵巻のMVを再生">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="M25 20 41 30 25 40Z"/></svg>
+        </a>
+        <p class="play-error" role="status" hidden>読み込めませんでした。もう一度再生するか、動画を直接開いてください。</p>
+      </div>
+      <figcaption>
+        <span>歌詞入り　·　2:20</span>
+        <a id="direct-video" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/hyakki-kage/hyakki-kage-9x16-63307d4477.mp4">動画を直接開く<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M5 3h10v10"/></svg></a>
+      </figcaption>
+      <mv-download track="hyakki-kage" format="vertical"></mv-download>
     </figure>
   </main>
-  <script>
-    const player = document.getElementById('mv');
-    const options = [...document.querySelectorAll('.format-link')];
-    const fallback = document.getElementById('mv-error');
-    const directVideo = document.getElementById('direct-video');
-    let pendingTime = null;
-    player.addEventListener('loadedmetadata', () => {
-      if (pendingTime !== null && Number.isFinite(player.duration)) {
-        player.currentTime = Math.min(pendingTime, player.duration);
-      }
-      pendingTime = null;
-      fallback.hidden = true;
-    });
-    player.addEventListener('error', () => { fallback.hidden = false; });
-
-    function selectFormat(option) {
-      if (player.dataset.format === option.dataset.format) return;
-      const keepPlaying = !player.paused && !player.ended;
-      pendingTime = pendingTime ?? player.currentTime;
-      fallback.hidden = true;
-      directVideo.href = option.href;
-      document.querySelector('mv-download').setAttribute('format', option.dataset.format);
-      player.dataset.format = option.dataset.format;
-      player.poster = option.dataset.poster;
-      player.src = option.href;
-      options.forEach(link => {
-        if (link === option) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-      if (keepPlaying) player.play().catch(() => {});
-    }
-    const pageUrl = new URL(location.href);
-    const requested = pageUrl.searchParams.get('format');
-    const startVertical = requested === 'vertical' ||
-      (!requested && matchMedia('(max-width: 640px) and (orientation: portrait)').matches);
-    if (startVertical) selectFormat(options[1]);
-    options.forEach(option => {
-      option.addEventListener('click', event => {
-        if (event.button || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-        event.preventDefault();
-        selectFormat(option);
-        pageUrl.searchParams.set('format', option.dataset.format);
-        history.replaceState(null, '', pageUrl);
-      });
-    });
-  </script>
 </body>
 </html>

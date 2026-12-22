@@ -2,10 +2,11 @@
 <html lang="ja">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10161b">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101720">
   <title>京都の夜は、北ほど深い｜HINATABOKKURI</title>
   <meta name="description" content="午前二時、京都・北山。深泥池で消えた乗客の声を追って、タクシーは洛北を走る。HINATABOKKURIの縦型MV。">
+  <link rel="icon" href="../../icons/icon-192.png" type="image/png">
   <link rel="canonical" href="https://hinatabokkuri-star.github.io/mv/kyoto-north-night/">
   <meta property="og:type" content="video.other">
   <meta property="og:title" content="京都の夜は、北ほど深い">
@@ -13,100 +14,91 @@
   <meta property="og:image" content="https://hinatabokkuri-star.github.io/covers/kyoto-north-night.jpg">
   <meta property="og:url" content="https://hinatabokkuri-star.github.io/mv/kyoto-north-night/">
   <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../downloads.css?v=20261220">
+  <link rel="stylesheet" href="../scenery.css?v=20261222">
   <style>
     :root {
-      color-scheme: dark;
-      color: #f6eee1;
-      background: #10161b;
-      font-family: "Hiragino Sans", Meiryo, sans-serif;
-      line-height: 1.7;
+      --base: #101720;
+      --paper: #fff6e9;
+      --ink: #36221f;
+      --sun: #ffc489;
+      --night: 12 16 24;
+      --sky: radial-gradient(ellipse at 20% 58%, #423034, transparent 53%),
+        linear-gradient(#0c1421, #172634 58%, #6a3728);
+      --horizon: #2b2831;
+      --scene: url("/mv/kyoto-north-night/street.webp");
+      --position: center 55%;
+      --landscape-width: 111svh;
+      --side-position: 62%;
+      --mobile-position: 56% 42%;
+      --fade: 47%;
     }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100svh;
-      background: radial-gradient(ellipse at 5% 0%, #34211d, transparent 520px), #10161b;
+    h1 { font-size: min(16.7cqi, 10.15svh, 6.2rem); line-height: 1.19; }
+    .second { display: block; }
+    .north { color: #ff8064; }
+    .north svg { bottom: -.02em; }
+    .artist { font: 600 clamp(.82rem, 1.3vw, 1rem)/1.6 Arial, sans-serif; letter-spacing: .22em; }
+    .story { font-size: clamp(.92rem, 1.4vw, 1.15rem); letter-spacing: .045em; line-height: 1.8; }
+    footer { padding: 0 1.5rem max(1.5rem, env(safe-area-inset-bottom)); background: linear-gradient(transparent, var(--base)); }
+    details { max-width: 60rem; margin-inline: auto; font-size: .88rem; line-height: 1.85; }
+    summary { cursor: pointer; min-height: 44px; padding: .6rem; text-align: center; text-shadow: 0 1px 4px #000; }
+    summary:hover, .credits a { color: var(--sun); }
+    .credits { padding: 1.5rem; border-radius: 1rem; background: var(--base); }
+    .credits a { text-decoration: underline; text-underline-offset: .2em; }
+    .credits h2 { font-size: 1.05rem; margin-top: 1.35rem; }
+    .credits p + p, .credits li + li { margin-top: .55rem; }
+    .credits ul { padding-left: 1.3rem; }
+    @media (max-width: 740px) and (orientation: portrait), (max-width: 560px) {
+      .copy h1 { font-size: clamp(1.38rem, 7.8vw, 2.45rem); line-height: 1.45; }
+      .second { display: inline; }
+      .artist { font-size: .71rem; }
+      .credits { padding: 1rem; }
     }
-    main {
-      max-width: 1000px;
-      margin-inline: auto;
-      padding: 1.25rem clamp(1rem, 4vw, 2.5rem) 3rem;
+    @media (max-height: 560px) and (orientation: landscape) and (min-width: 561px) {
+      h1 { font-size: min(15cqi, 10.8svh); }
     }
-    a { color: inherit; text-underline-offset: .23em; }
-    :focus-visible { outline: 2px solid #ffa98b; outline-offset: 4px; }
-    .back { font-size: .875rem; color: #d0c5b8; }
-    .screening {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
-      gap: clamp(1.25rem, 5vw, 4rem);
-      align-items: center;
-      margin: 1.25rem 0 1.65rem;
-    }
-    h1 {
-      margin: .18rem 0 .5rem;
-      font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
-      font-size: clamp(2rem, 5.45vw, 4rem);
-      font-weight: 600;
-      line-height: 1.14;
-      letter-spacing: .045em;
-    }
-    h1 span { display: block; }
-    .byline { color: #d4c9ba; font-size: .86rem; margin: .65rem 0 1rem; }
-    .synopsis { color: #ebe0d0; max-width: 29em; margin: 1.15rem 0; }
-    .music {
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      padding: .35rem .85rem;
-      border: 1px solid #a86e5b;
-      border-radius: 5px;
-      text-decoration: none;
-    }
-    .music:hover { border-color: #ffa98b; }
-    figure { margin: 0; --mv-accent: #ffc5a9; }
-    video {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 9 / 16;
-      border: 1px solid #52443e;
-      border-radius: 9px;
-      background: #090d10;
-      box-shadow: 0 10px 36px #0006;
-    }
-    figcaption { color: #d0c5b8; margin-top: .4rem; font-size: .84rem; }
-    details { border-top: 1px solid #52443e; padding-top: .9rem; }
-    summary { cursor: pointer; }
-    .credits { color: #e0d7ca; font-size: .875rem; }
-    .credits h2 { color: #f6eee1; font-size: 1rem; margin-top: 1.35rem; }
-    .credits li + li { margin-top: .35rem; }
-    @media (max-width: 700px) {
-      .screening { grid-template-columns: 1fr; gap: 1rem; max-width: 430px; margin-inline: auto; }
-      h1 span { display: inline; }
-      .synopsis { margin: .5rem 0 .8rem; }
+    @media (max-width: 560px) and (max-height: 729px) {
+      .copy h1 { font-size: min(7.8vw, 4.65svh); }
     }
   </style>
-  <link rel="stylesheet" href="../downloads.css?v=20261220">
   <script defer src="../downloads.js?v=20261220"></script>
+  <script defer src="../embed.js?v=20261222"></script>
 </head>
-<body>
+<body class="portrait-scene">
   <main>
-    <a class="back" href="../../#music-videos">← HINATA AI MUSIC</a>
-    <section class="screening" aria-labelledby="mv-title">
-      <header>
-        <h1 id="mv-title">京都の夜は、<span>北ほど深い</span></h1>
-        <p class="byline">HINATABOKKURI　・　MV　・　3分51秒</p>
-        <p class="synopsis">午前二時、京都・北山。深泥池で消えたはずの客が、後部座席で行き先を告げる。市原、二ノ瀬を抜け、タクシーは鞍馬へ。</p>
-        <a class="music" href="../../?play=kyoto-north-night">楽曲のみを聴く</a>
-      </header>
-      <figure>
-        <video controls playsinline preload="metadata" width="720" height="1280" poster="poster.jpg"
-          src="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/kyoto-north-night/kyoto-north-night-720p-85fc6f4efbe4.mp4"
-          aria-label="京都の夜は、北ほど深いのミュージックビデオ、歌詞入り"></video>
-        <figcaption><a href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/kyoto-north-night/kyoto-north-night-720p-85fc6f4efbe4.mp4">動画を直接開く</a></figcaption>
-        <mv-download track="kyoto-north-night"></mv-download>
-      </figure>
+    <nav aria-label="ミュージックビデオ一覧">
+      <a href="../../#music-videos" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>HINATA AI MUSIC
+      </a>
+    </nav>
+    <section class="copy" aria-labelledby="title">
+      <h1 id="title">京都<span class="small">の</span>夜は、<span class="second"><span class="north">北<svg viewBox="0 0 112 20" aria-hidden="true"><path d="M2 15Q54 1 109 7M77 12l20-1" stroke-width="2.5"/></svg></span>ほど深い</span></h1>
+      <p class="artist">HINATABOKKURI</p>
+      <p class="story">午前二時、京都・北山。<br>深泥池で消えたはずの客が、<br>後部座席で行き先を告げる。<br>市原、二ノ瀬を抜け、タクシーは鞍馬へ。</p>
+      <div class="actions">
+        <a href="../../?play=kyoto-north-night" class="listen">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 1 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
+          楽曲を聴く
+        </a>
+      </div>
     </section>
+    <figure>
+      <div class="frame">
+        <video id="mv" playsinline preload="none" width="720" height="1280" poster="passenger.webp"
+          aria-label="京都の夜は、北ほど深い　歌詞入りミュージックビデオ"></video>
+        <a class="start" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/kyoto-north-night/kyoto-north-night-720p-85fc6f4efbe4.mp4" aria-label="京都の夜は、北ほど深いのMVを再生">
+          <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28"/><path d="M25 20 41 30 25 40Z"/></svg>
+        </a>
+        <p class="play-error" role="status" hidden>読み込めませんでした。もう一度再生するか、動画を直接開いてください。</p>
+      </div>
+      <figcaption>
+        <span>歌詞入り　·　3:51</span>
+        <a id="direct-video" href="https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/mv/kyoto-north-night/kyoto-north-night-720p-85fc6f4efbe4.mp4">動画を直接開く<svg aria-hidden="true" viewBox="0 0 18 18"><path d="M3 15 15 3M5 3h10v10"/></svg></a>
+      </figcaption>
+      <mv-download track="kyoto-north-night"></mv-download>
+    </figure>
+  </main>
+  <footer>
     <details>
       <summary>作品について・素材の出典</summary>
       <div class="credits">
@@ -129,6 +121,6 @@
         <p><a href="https://opengameart.org/content/water-drops">Water Drops</a> ／ CeoxBlackj、<a href="https://opengameart.org/content/object-dropping-into-water-0">Object Dropping into Water</a> ／ angeloyazar。いずれも<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>。一部を切り出し、速度、音色、残響、左右の位置を調整しました。</p>
       </div>
     </details>
-  </main>
+  </footer>
 </body>
 </html>
