@@ -1,0 +1,157 @@
+:root {
+  --base: #110624;
+  --paper: #fff9ff;
+  --ink: #320f3f;
+  --night: 18 5 37;
+  --sun: #91eeff;
+  --mv-accent: #ffd4f1;
+  --sky: radial-gradient(ellipse at 78% 48%, #6d174d 0%, transparent 40%),
+    radial-gradient(ellipse at 22% 50%, #3a126b, transparent 66%), linear-gradient(125deg,#140722,#160a32 72%,#270b34);
+}
+[hidden] { display: none !important; }
+body::after {
+  height: 100svh;
+  width: min(72vw, 100svh);
+  background: linear-gradient(180deg, #11062252, #130523a8 42%, #15071b12 80%),
+    url("train.webp") center 29% / cover;
+  mask-image: linear-gradient(90deg, black 34%, transparent 99%);
+}
+main::before {
+  background: radial-gradient(ellipse at 0% 55%, #160532cc, transparent 53%),
+    linear-gradient(90deg, #13032550, transparent 68%);
+}
+main { max-width: 1280px; }
+.back svg { flex-shrink: 0; }
+.copy { align-self: center; margin: 0 0 13svh; }
+h1 { width: min(91%, 57svh, 480px); margin: 0; font: inherit; }
+h1 img { display: block; width: 100%; height: auto; filter: drop-shadow(0 0 18px #fd198d45); }
+.artist {
+  display: flex;
+  align-items: center;
+  gap: .85rem;
+  margin: .4rem 0 0 .4rem;
+  font: 800 clamp(.82rem, 3cqi, 1.02rem)/1.3 Arial, sans-serif;
+  letter-spacing: .18em;
+}
+.artist span {
+  color: #ffd3eb;
+  padding-left: .78rem;
+  font-size: .78em;
+  font-weight: 600;
+  letter-spacing: .04em;
+  border-left: 1px solid #ffb1db80;
+}
+.story {
+  margin-left: .25rem;
+  font: 700 clamp(.9rem, 4.05cqi, 1.28rem)/1.65 "Yu Gothic","Hiragino Kaku Gothic ProN",sans-serif;
+  letter-spacing: .015em;
+  color: #fff1f8;
+}
+.story span { color: #9ff4ff; margin-left: -.45em; }
+.actions { margin-left: .2rem; }
+.listen { font-family: inherit; cursor: pointer; }
+.words { background: #241334ce; color: #fff; border: 1px solid #feacd7b8; }
+.words:hover { background: #632152; }
+figure { width: min(100%,max(15rem,calc(51.2svh - 4.7rem))); }
+.frame { box-shadow: 0 0 0 1px #ff9bcb75, 0 20px 64px #060214b0, 0 0 60px #ff178827; }
+.start { padding-bottom: 0; place-items: center; background: transparent; }
+.start svg { position: absolute; top: 76%; transform: translateY(-50%); width: 21%; fill: #661043a3; stroke: #fff6fa; filter: drop-shadow(0 0 12px #ff2d90); }
+.start:hover svg { fill: #cc0d65; }
+#credit { margin-top: .75rem; text-align: center; font-size: .69rem; color: #ebcedf; }
+#credit span::before { content: ' · '; padding: 0 .3em; }
+figure mv-download a.mv-download-link { border-color: #ffbada88; }
+#lyrics {
+  align-self: center;
+  grid-area: 2 / 1;
+  width: min(100%, 32rem);
+  display: flex;
+  flex-direction: column;
+  height: min(calc(100svh - 9.5rem), 42rem);
+  min-height: 13rem;
+  background: #120822ee;
+  border: 1px solid #feb1ea46;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 48px #12052466;
+}
+#lyrics header { display: flex; align-items: center; justify-content: space-between; padding: .9rem 1.1rem; border-bottom: 1px solid #ffdded25; }
+#lyrics h2 { font-size: 1.06rem; }
+#lyrics p { font-size: .75rem; color: #eed9ea; }
+#lyrics button { border: none; color: inherit; background: transparent; cursor: pointer; font: inherit; outline-offset: -4px; }
+#lyrics .dismiss { display: grid; place-items: center; width: 44px; height: 44px; }
+#lines { overflow: auto; overscroll-behavior: contain; padding: .6rem; scrollbar-color: #963974 transparent; outline-offset: -3px; }
+#lines button { display: block; width: 100%; padding: .68rem .8rem; min-height: 44px; text-align: left; border-radius: 10px; font-size: clamp(.92rem,1.28vw,1.1rem); font-weight: 600; line-height: 1.48; color: #ffeaf6; }
+#lines button[data-part="him"] { color: #9cecff; }
+#lines button[data-part="her"] { color: #ffb3d8; }
+#lines button.break { margin-top: 1.35rem; }
+#lines button:hover, #lyrics .dismiss:hover { background: #ffffff14; }
+#lines button[aria-current] { background: #992252; color: white; }
+#lines button[aria-current][data-part="him"] { background: #145877; color: #fff; }
+.reading .copy { display: none; }
+@media (min-width: 741px) and (max-height: 780px) {
+  .copy { margin-bottom: 8svh; }
+  .copy .story { font-size: clamp(.87rem, 4.1cqi, 1.08rem); }
+  #credit { margin-top: .5rem; }
+}
+@media (max-width: 740px) and (orientation: portrait), (max-width: 560px) {
+  body::after { width: 100%; mask-image: none; background-position: center 55%; opacity: .58; }
+  main::before { background: linear-gradient(#10052191, #18062933 60%, #10031ede); }
+  main {
+    padding: max(.5rem, env(safe-area-inset-top)) 1rem max(.5rem, env(safe-area-inset-bottom));
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(5, auto);
+    row-gap: .32rem;
+    align-content: center;
+  }
+  nav { grid-area: 1 / 1; align-self: center; justify-self: start; z-index: 1; }
+  .back { width: 42px; min-height: 42px; font-size: 0; gap: 0; letter-spacing: 0; }
+  .back svg { width: 22px; height: 22px; }
+  .copy h1 { grid-area: 1 / 1 / 2 / -1; width: min(50vw, 21.7svh); margin: 0; }
+  .artist { justify-content: center; gap: .5rem; margin: .25rem 0 .2rem; font-size: .68rem; letter-spacing: .09em; }
+  .artist span { padding-left: .5rem; }
+  main:not(.reading) figure { display: contents; }
+  main:not(.reading) .frame {
+    grid-area: 2 / 1 / 3 / -1;
+    justify-self: center;
+    width: min(100%, max(10rem, calc(50.3svh - 6.2rem - env(safe-area-inset-top) - env(safe-area-inset-bottom))));
+  }
+  .actions { grid-area: 3 / 1 / 4 / -1; margin: .44rem 0 0; }
+  .story, figcaption span { display: none; }
+  figure figcaption, figure mv-download:not(:empty) { margin: 0; height: 44px; align-items: center; }
+  figure figcaption { grid-area: 4 / 1; justify-self: end; padding-right: .7rem; }
+  figure mv-download:not(:empty) { grid-area: 4 / 2; justify-self: start; padding-left: .7rem; }
+  figure figcaption a, figure mv-download a.mv-download-link {
+    margin: 0; padding: 0; min-height: 44px; color: #f7deef;
+    font-family: inherit; font-size: .73rem; font-weight: 600; letter-spacing: 0;
+    background: none; border: 0;
+  }
+  figure mv-download small { display: none; }
+  #credit { grid-area: 5 / 1 / 6 / -1; font-size: .65rem; margin: -.28rem 0 0; }
+  .reading { grid-template-columns: 1fr; grid-template-rows: auto auto; }
+  .reading nav, .reading figcaption, .reading mv-download:not(:empty), .reading #credit { display: none; }
+  .reading figure { grid-area: 1 / 1; margin: 0; width: min(70vw, 29svh); }
+  .reading #lyrics { grid-area: 2 / 1; justify-self: center; height: min(44svh, calc(47svh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 1.8rem)); min-height: 11rem; }
+  #lyrics header { padding: .44rem 1rem; }
+  #lyrics h2 { font-size: .92rem; }
+  #lyrics p { font-size: .68rem; }
+  #lines { padding: .28rem; }
+  #lines button { font-size: .9rem; }
+}
+@media (max-width: 560px) and (max-height: 729px) {
+  main { row-gap: .15rem; }
+  .artist { font-size: .6rem; }
+  .listen { font-size: .75rem; }
+  .actions { margin-top: .28rem; }
+  figure figcaption a, figure mv-download a.mv-download-link { font-size: .69rem; }
+}
+@media (min-width: 561px) and (orientation: landscape) and (max-height: 560px) {
+  .copy { margin-bottom: 4svh; }
+  .artist { font-size: .7rem; }
+  figure { width: min(100%, max(6rem, calc(53svh - 4.8rem))); }
+  #credit { margin-top: .25rem; font-size: .59rem; }
+  #lyrics { height: calc(100svh - 4rem); }
+  #lyrics header { padding: .38rem .8rem; }
+  #lyrics h2 { font-size: .85rem; }
+  #lyrics p { font-size: .66rem; }
+  #lines button { font-size: .84rem; }
+}

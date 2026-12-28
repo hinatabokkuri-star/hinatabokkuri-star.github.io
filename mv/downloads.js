@@ -3,6 +3,9 @@
 (() => {
   const base = 'https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/downloads/mv/';
   const files = {
+    'herakyun': [
+      { file: 'herakyun-723bcf1dd0de.mp4', bytes: 146597610, name: 'ヘラきゅん！_MV｜11.ai.mp4' },
+    ],
     'yoteigai-no-ao': [
       { file: 'yoteigai-no-ao-ef60146fbac6.mp4', bytes: 97950351, name: '予定外の青_MV.mp4' },
     ],

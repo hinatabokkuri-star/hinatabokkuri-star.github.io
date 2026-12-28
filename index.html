@@ -1658,6 +1658,8 @@
     box-shadow: 0 10px 30px rgba(0,0,0,0.6);
   }
   .pwa-banner.show { display: flex; }
+  /* Keep the official play button accessible while the Suno embed is visible. */
+  .pwa-banner.show:has(~ .now-playing.active.suno-track .np-suno-player:not([hidden]):not(.bridged)) { display: none; }
   .pwa-banner img { width: 40px; height: 40px; border-radius: 8px; }
   .pwa-banner .pwa-text { flex: 1; font-size: 0.8rem; line-height: 1.4; }
   .pwa-banner button {
@@ -1767,7 +1769,7 @@
   }
 </style>
 <link rel="stylesheet" href="mv/downloads.css?v=20261220">
-<script defer src="mv/downloads.js?v=202612202338"></script>
+<script defer src="mv/downloads.js?v=202612281825"></script>
 </head>
 <body>
 <a href="#songs" class="skip-link">コンテンツへスキップ</a>
@@ -1834,6 +1836,17 @@
 
   <h2 id="music-videos" class="section-title">🎬 Music Videos</h2>
   <div class="mv-row">
+    <article class="mv-card">
+      <a class="mv-card-link" href="mv/herakyun/">
+        <span class="mv-thumb" style="background-image: url('mv/herakyun/poster.jpg'); --play-y: 84%"></span>
+        <span class="mv-meta">
+          <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span></span>
+          <span class="mv-title">ヘラきゅん！｜11.ai</span>
+          <span class="mv-comment">半拍ずれた、ふたりの恋。</span>
+        </span>
+      </a>
+      <mv-download track="herakyun"></mv-download>
+    </article>
     <article class="mv-card">
       <a class="mv-card-link" href="mv/yoteigai-no-ao/">
         <span class="mv-thumb" style="background-image: url('mv/yoteigai-no-ao/poster.jpg'); --play-y: 84%"></span>
@@ -2228,7 +2241,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="audioB" preload="none" playsinline></audio>
 
-<script src="songs.js?v=ao-202612202338"></script>
+<script src="songs.js?v=herakyun-20261228"></script>
 <script src="suno-player.js?v=suno-lyrics-20261009-1"></script>
 <script>
 const SONGS = window.HB_SONGS || [];
