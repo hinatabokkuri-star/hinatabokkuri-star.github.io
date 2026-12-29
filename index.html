@@ -1345,6 +1345,11 @@
     margin-top: 26%;
   }
 
+  .grid .tile[data-badge-position="middle-left"] .tile-like {
+    top: 0;
+    margin-top: 39%;
+  }
+
   /* Recently played horizontal row */
   .recent-row {
     display: flex;
@@ -1505,6 +1510,10 @@
   }
   .featured-card .badge-bottom-right {
     inset: auto 8px 8px auto;
+  }
+  .featured-card .badge-middle-left {
+    top: 40%;
+    left: 4%;
   }
   .featured-card .badge-below-title {
     top: 26%;
@@ -1860,6 +1869,17 @@
 
   <h2 id="music-videos" class="section-title">🎬 Music Videos</h2>
   <div class="mv-row">
+    <article class="mv-card">
+      <a class="mv-card-link" href="mv/katahou-dake-gingayuki/">
+        <span class="mv-thumb" style="background-image: url('mv/katahou-dake-gingayuki/poster.jpg'); --play-y: 70%"></span>
+        <span class="mv-meta">
+          <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span><span class="mv-badge">2:45</span></span>
+          <span class="mv-title">片方だけ、<wbr>銀河行き</span>
+          <span class="mv-comment">迷子の靴下、宇宙をゆく</span>
+        </span>
+      </a>
+      <a class="mv-hook-link" href="https://suno.com/@hinatabokkuri/hook/bb6c1658-344f-459a-baef-d60f569f5e2b" aria-label="片方だけ、銀河行きのMVをSunoで観る">SunoでMVを観る <span aria-hidden="true">↗</span></a>
+    </article>
     <article class="mv-card">
       <a class="mv-card-link" href="mv/yoake-made-ato-ichigeki/">
         <span class="mv-thumb" style="background-image: url('mv/yoake-made-ato-ichigeki/poster.jpg'); --play-y: 32%"></span>
@@ -2276,7 +2296,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="audioB" preload="none" playsinline></audio>
 
-<script src="songs.js?v=yoake-20261230"></script>
+<script src="songs.js?v=gingayuki-20261230"></script>
 <script src="suno-player.js?v=suno-lyrics-20261009-1"></script>
 <script>
 const SONGS = window.HB_SONGS || [];

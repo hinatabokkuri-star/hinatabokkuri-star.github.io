@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c1835">
+  <title>片方だけ、銀河行き｜HINATABOKKURI</title>
+  <meta name="description" content="午前零時、洗濯機から飛び出した片方の靴下。泡のロケットで、相棒が待つ物干しへ。HINATABOKKURIの縦型アニメーションMV、全編2分45秒。">
+  <link rel="icon" href="../../icons/icon-192.png" type="image/png">
+  <link rel="canonical" href="https://hinatabokkuri-star.github.io/mv/katahou-dake-gingayuki/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="HINATA AI MUSIC">
+  <meta property="og:title" content="片方だけ、銀河行き｜HINATABOKKURI">
+  <meta property="og:description" content="洗濯機から、銀河をひとまわり。着陸地点は、きみのとなり。縦型アニメーションMVの全編をSunoで。">
+  <meta property="og:image" content="https://hinatabokkuri-star.github.io/covers/katahou-dake-gingayuki.jpg?v=fc9c3b209240">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="1440">
+  <meta property="og:image:alt" content="片方だけ、銀河行き。泡に乗った靴下と相棒が、銀河の真ん中でひとつの星を持っている。">
+  <meta property="og:url" content="https://hinatabokkuri-star.github.io/mv/katahou-dake-gingayuki/">
+  <link rel="stylesheet" href="../scenery.css?v=20261222">
+  <style>
+    :root {
+      --base: #0c1835;
+      --paper: #fff2d6;
+      --ink: #101c37;
+      --night: 5 12 32;
+      --sun: #ffd273;
+      --sky: radial-gradient(ellipse at 28% 82%, #374574, #142951 43%, #09142d 82%);
+      --horizon: #142951;
+      --scene: url("/mv/katahou-dake-gingayuki/orbit.webp");
+      --position: 50% 82%;
+      --mobile-position: 0% 82%;
+      --fade: 32%;
+    }
+    h1 { font-size: min(17cqi, 8.6svh, 5.4rem); line-height: 1.18; }
+    .dest { display: block; width: fit-content; color: var(--sun); font-size: 1.2em; }
+    .dest svg { width: 108%; height: auto; right: -.045em; bottom: -.14em; overflow: visible; }
+    .artist { margin-top: 1.65rem; color: #b9ede9; font-family: Arial, sans-serif; }
+    .story { color: #fff9ed; }
+    .story span { font-weight: 800; }
+    .listen { background: var(--sun); }
+    .listen:hover { background: #ffe6aa; }
+    figure {
+      container-type: inline-size;
+      background: #0c1835;
+      border-radius: 16px;
+      box-shadow: 0 0 0 1px #c3d6f360, 0 19px 72px #040917b0;
+    }
+    .frame { display: block; border-radius: 15px 15px 0 0; box-shadow: none; }
+    .frame img { width: 100%; display: block; height: auto; }
+    .frame:focus-visible { outline-offset: 5px; }
+    .watch {
+      position: absolute;
+      top: 70%;
+      left: 50%;
+      translate: -50% -50%;
+      width: clamp(41px, 17%, 76px);
+      color: #fff5d9;
+      filter: drop-shadow(0 4px 12px #0b0b2580);
+    }
+    .watch svg { width: 100%; height: auto; transition: transform .22s ease-out; }
+    .watch circle { stroke-width: 1.6; fill: #0c1835d9; }
+    .watch path { stroke: none; fill: currentColor; }
+    .frame:hover svg, .frame:focus-visible svg { transform: scale(1.08); }
+    figcaption { gap: .42rem; min-height: 44px; padding-inline: .82rem; }
+    figcaption a { font-weight: 700; color: var(--sun); }
+    figcaption a:hover { color: white; }
+    @container (max-width: 232px) {
+      figcaption span { display: none; }
+      figcaption a { margin: auto; }
+    }
+    /* One wide camera view keeps the planet and the flying sock on a single horizon. */
+    .portrait-scene::after {
+      width: 100%;
+      height: 100%;
+      mask-image: none;
+      background: radial-gradient(ellipse 47% 53% at 17% 27%, #091631ec 12%, #0a1837ac 55%, transparent),
+        linear-gradient(180deg, #08112d99, #0c183552 47%, #0c183514 72%, #07143117),
+        var(--scene) var(--position) / cover no-repeat;
+    }
+    .portrait-scene main::before { display: none; }
+    @media (orientation: portrait) and (min-width: 741px) {
+      .portrait-scene::after { background-position: center, center, 45% center; }
+    }
+    @media (max-width: 740px) and (orientation: portrait), (max-width: 560px) {
+      .copy h1 { font-size: min(10.25vw, 5.25svh, 3.55rem); }
+      .dest { display: inline; font-size: 1em; }
+      .dest svg { bottom: -.065em; }
+      .artist { margin: .12rem 0 0; }
+      .copy .story { margin: .5rem 0 .25rem; line-height: 1.76; }
+      figure { width: min(100%, max(10.4rem, calc(51svh - 10.85rem))); }
+      figcaption { min-height: 39px; font-size: .74rem; }
+      .portrait-scene::after {
+        background: linear-gradient(180deg, #09132ee0 10%, #09132e5c 40%, #0c18352b 64%, #050c20e8 91%),
+          var(--scene) var(--mobile-position) / cover no-repeat;
+      }
+    }
+    @media (max-width: 560px) and (max-height: 640px) {
+      main { row-gap: .3rem; padding-block: .18rem max(.3rem, env(safe-area-inset-bottom)); }
+      .copy .story { font-size: .81rem; margin: .1rem 0 0; line-height: 1.58; }
+      .copy h1 { font-size: min(9.8vw, 5.2svh); }
+      figure { margin-top: 1.55rem; width: clamp(9.2rem, 27svh, 10.4rem); }
+      figcaption { min-height: 34px; }
+    }
+    @media (min-width: 561px) and (orientation: landscape) and (max-height: 560px) {
+      h1 { font-size: min(15cqi, 11svh); }
+      .artist { margin-top: 1.05rem; }
+      figcaption { min-height: 32px; }
+    }
+  </style>
+</head>
+<body class="portrait-scene">
+  <main>
+    <nav aria-label="ミュージックビデオ一覧">
+      <a href="../../#music-videos" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>HINATA AI MUSIC
+      </a>
+    </nav>
+    <section class="copy" aria-labelledby="title">
+      <h1 id="title">片方<span class="small">だけ、</span><span class="dest">銀河行き<svg viewBox="0 0 340 24" aria-hidden="true"><path d="M4 6Q90 36 335 3" stroke-width="1.3" stroke-dasharray="5 5"/><path d="M268 0q1 10 10 10-9 1-10 11-1-10-10-11 9 0 10-10Z" fill="currentColor" stroke="none"/></svg></span></h1>
+      <p class="artist">HINATABOKKURI</p>
+      <p class="story">午前零時、洗濯機から靴下が消えた。<br>片方は銀河の果て。もう片方は物干しで、<br><span>となりをひとつ、空けて待ってる。</span></p>
+      <div class="actions">
+        <a href="../../?play=suno_023f142e-d87b-42f9-9af0-a3d2f218ce9c" class="listen" aria-label="楽曲を聴く　片方だけ、銀河行き">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 1 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
+          楽曲を聴く
+        </a>
+      </div>
+    </section>
+    <figure>
+      <a class="frame" href="https://suno.com/@hinatabokkuri/hook/bb6c1658-344f-459a-baef-d60f569f5e2b" target="_blank" rel="noopener" aria-label="片方だけ、銀河行きのMVをSunoで観る（全編2分45秒、新しいタブ）">
+        <img src="poster.jpg" width="1080" height="1920" alt="午前零時の洗濯かごで手を伸ばし合う、赤いつま先に紺のしましまの靴下ふたり">
+        <span class="watch" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M26 20 45 32 26 44Z"/></svg>
+        </span>
+      </a>
+      <figcaption>
+        <span>全編　2:45</span>
+        <a href="https://suno.com/@hinatabokkuri/hook/bb6c1658-344f-459a-baef-d60f569f5e2b" target="_blank" rel="noopener">SunoでMVを観る<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </figcaption>
+    </figure>
+  </main>
+</body>
+</html>
