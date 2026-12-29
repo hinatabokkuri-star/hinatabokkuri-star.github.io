@@ -1047,5 +1047,20 @@
         179.209, 180.292, 182.0
       ]
     },
+    {
+      title: '夜明けまで、あと一撃（フルオーケストラ版）',
+      file: 'suno_e7f63841-5920-49cc-b34c-5b0b30e66746',
+      playback: 'suno',
+      sunoId: 'e7f63841-5920-49cc-b34c-5b0b30e66746',
+      artist: 'HINATABOKKURI',
+      duration: 96.36,
+      cover: COVER('yoake-made-ato-ichigeki') + '?v=9b0ec65382eb',
+      genre: 'orchestral',
+      bpm: 172.2,
+      instrumental: true,
+      mv: 'mv/yoake-made-ato-ichigeki/',
+      sunoHook: 'https://suno.com/@hinatabokkuri/hook/c1f4870a-59bd-405e-9c2e-a80a3d69afe4',
+      comment: '開戦を告げる二つの強音。弦が駆け、金管が歌う。黒竜に挑む三人を描いた、フルオーケストラの戦闘曲。',
+    },
   ];
 })(window);

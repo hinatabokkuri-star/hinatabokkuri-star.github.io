@@ -22,24 +22,38 @@ vm.runInNewContext(read('mv/downloads.js'), {
   customElements: { define(name, ctor) { assert.equal(name, 'mv-download'); Download = ctor; } },
 });
 
-test('portfolio MV downloads match the player, with no downloads on YouTube-only cards', () => {
+test('only self-hosted MV cards and players offer the matching downloads', () => {
   const cards = [...home.matchAll(/<article class="mv-card">([\s\S]*?)<\/article>/g)];
   assert.equal(cards.length, songs.filter(s => s.mv_url).length);
   assert.ok(cards.length > 0);
   const embeds = [...home.matchAll(/<div class="mv-card" data-yt=.*?^    <\/div>/gms)];
   assert.ok(embeds.length > 0);
   for (const [card] of embeds) assert.doesNotMatch(card, /mv-download/);
-  for (const song of songs.filter(s => !s.mv_url)) {
+  for (const song of songs.filter(s => !s.mv_url || s.suno_hook_url)) {
     const item = new Download();
     item.setAttribute('track', song.file.replace(/\.mp3$/, ''));
     item.connectedCallback();
     assert.equal(item.children.length, 0, song.title);
   }
   const links = new Set();
+  const visited = new Set();
   for (const [, html] of cards) {
+    const [, dir] = html.match(/class="mv-card-link" href="(mv\/[^"]+\/)"/);
+    const song = songs.find(s => s.mv_url && new URL(s.mv_url).pathname === '/' + dir);
+    assert.ok(song && !visited.has(dir), dir);
+    visited.add(dir);
+    const page = read(dir + 'index.html');
+    if (song.suno_hook_url) {
+      assert.match(song.suno_hook_url, /^https:\/\/suno\.com\/@hinatabokkuri\/hook\/[a-f0-9-]{36}$/);
+      for (const view of [html, page]) {
+        assert.ok(view.includes('href="' + song.suno_hook_url + '"'), dir);
+        assert.doesNotMatch(view, /mv-download|\.mp4\b|<iframe\b|<video\b|\sdownload\b/);
+      }
+      continue;
+    }
     const [, track] = html.match(/<\/a>\s*<mv-download track="([^"]+)"/);
-    const song = songs.find(s => s.file === track + '.mp3');
-    assert.ok(song && html.includes(song.title), track);
+    assert.equal(song.file, track + '.mp3');
+    assert.ok(html.includes(song.title), track);
     const item = new Download();
     item.setAttribute('track', track);
     item.connectedCallback();
@@ -51,9 +65,6 @@ test('portfolio MV downloads match the player, with no downloads on YouTube-only
       assert.ok(!links.has(a.href), a.href);
       links.add(a.href);
     }
-    assert.ok(song.mv_url);
-    const dir = new URL(song.mv_url).pathname.slice(1);
-    const page = read(dir + 'index.html');
     assert.ok(page.includes('<mv-download track="' + track + '"'));
     assert.match(page, /src="\.\.\/downloads\.js\?v=\d+"/);
     for (const [, hash] of page.matchAll(/-([a-f0-9]{10,12})\.mp4/g)) {

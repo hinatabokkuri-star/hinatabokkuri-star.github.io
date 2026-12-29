@@ -1179,7 +1179,26 @@
     text-decoration: none;
   }
   .mv-card-link:focus-visible { outline: 2px solid var(--cyan); outline-offset: -3px; }
+  .mv-hook-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .35rem;
+    min-height: 50px;
+    margin: auto .55rem .6rem;
+    border-radius: .55rem;
+    border: 1px solid #72c8d364;
+    background: #55c2cb0d;
+    color: var(--cyan);
+    font-size: .76rem;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .mv-hook-link:hover, .mv-hook-link:focus-visible { background: #55c2cb25; }
+  html[data-theme="light"] .mv-hook-link { color: #085578; border-color: #98bfce; }
   .mv-card-link .mv-title, .mv-card-link .mv-comment { display: block; }
+  .mv-card:has(.mv-hook-link) .mv-title { text-wrap: balance; }
+  .mv-card:has(.mv-hook-link) .mv-thumb::after { opacity: .35; }
   .featured-card .featured-mv-link { display: inline-block; margin-top: .45rem; color: var(--cyan); font-size: .76rem; }
   .mv-card:hover { transform: translateY(-3px); border-color: var(--pink); }
   .mv-thumb {
@@ -1440,6 +1459,11 @@
     white-space: normal;
     text-wrap: balance;
   }
+  #featuredRow .ft-title:has(.ft-edition) {
+    font-size: .73rem;
+    letter-spacing: -.025em;
+  }
+  .ft-edition { display: block; font-size: .9em; }
   .featured-row .featured-card .ft-sub {
     font-size: 0.65rem;
     -webkit-line-clamp: 1;
@@ -1836,6 +1860,17 @@
 
   <h2 id="music-videos" class="section-title">🎬 Music Videos</h2>
   <div class="mv-row">
+    <article class="mv-card">
+      <a class="mv-card-link" href="mv/yoake-made-ato-ichigeki/">
+        <span class="mv-thumb" style="background-image: url('mv/yoake-made-ato-ichigeki/poster.jpg'); --play-y: 32%"></span>
+        <span class="mv-meta">
+          <span class="mv-badges"><span class="mv-badge">MV</span><span class="mv-badge">縦 9:16</span><span class="mv-badge">1:36</span></span>
+          <span class="mv-title">夜明けまで、<wbr>あと一撃</span>
+          <span class="mv-comment">墨絵戦闘篇</span>
+        </span>
+      </a>
+      <a class="mv-hook-link" href="https://suno.com/@hinatabokkuri/hook/c1f4870a-59bd-405e-9c2e-a80a3d69afe4" aria-label="夜明けまで、あと一撃のMVをSunoで観る">SunoでMVを観る <span aria-hidden="true">↗</span></a>
+    </article>
     <article class="mv-card">
       <a class="mv-card-link" href="mv/herakyun/">
         <span class="mv-thumb" style="background-image: url('mv/herakyun/poster.jpg'); --play-y: 84%"></span>
@@ -2241,7 +2276,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="audioB" preload="none" playsinline></audio>
 
-<script src="songs.js?v=audio-20261229"></script>
+<script src="songs.js?v=yoake-20261230"></script>
 <script src="suno-player.js?v=suno-lyrics-20261009-1"></script>
 <script>
 const SONGS = window.HB_SONGS || [];
@@ -3383,7 +3418,7 @@ function renderAbout() {
     : `<a class="np-dl-btn" href="music/${s.file}" download="${audioTitle(s)}.mp3">⬇ MP3 ダウンロード</a>`;
   const mvLink = s.mv ? `<a class="np-dl-btn" href="${s.mv}">▶ MVを観る</a>` : '';
   el.innerHTML = `<div>${s.comment || '（説明なし）'}</div>${meta ? `<div class="np-about-meta">${meta}</div>` : ''}${mediaLink}${mvLink}`;
-  if (s.mv) {
+  if (s.mv && !s.sunoHook) {
     const download = document.createElement('mv-download');
     download.setAttribute('track', s.file.replace(/\.mp3$/, ''));
     el.append(download);
@@ -3413,6 +3448,11 @@ function renderQueue() {
 }
 
 // Featured section (newest 4 tracks)
+function featuredTitle(song) {
+  const title = audioTitle(song);
+  return song.sunoHook ? title.replace(/（[^（）]+）$/, '<span class="ft-edition">$&</span>') : title;
+}
+
 function renderFeatured() {
   const featuredRow = document.getElementById('featuredRow');
   // Latest 4 songs = last 4 in SONGS array (newest is appended)
@@ -3423,7 +3463,7 @@ function renderFeatured() {
         <span class="badge${s.badgePosition ? ' badge-' + s.badgePosition : ''}">NEW</span>
       </div>
       <div class="meta">
-        <div class="ft-title">${audioTitle(s)}</div>
+        <div class="ft-title">${featuredTitle(s)}</div>
         <div class="ft-sub">${s.comment}</div>
         ${s.mv ? `<a class="featured-mv-link" href="${s.mv}">▶ MVを観る</a>` : ''}
       </div>
@@ -3861,6 +3901,10 @@ function renderFullLyrics() {
   programmaticScrollTimer = setTimeout(() => { programmaticScroll = false; }, 900);
   npLyricsFull.classList.toggle('untimed', parsedLyrics.length === 0);
   if (parsedLyrics.length === 0) {
+    if (queue[currentIdx]?.instrumental) {
+      npLyricsFull.innerHTML = '<p class="np-lyrics-note">インストゥルメンタル（歌詞なし）</p>';
+      return;
+    }
     const text = queue[currentIdx]?.lyricsText;
     npLyricsFull.innerHTML = text
       ? '<p class="np-lyrics-note">歌詞の時刻合わせは未設定です。</p>' + text.split('\n').filter(line => line.trim()).map(line => `<div class="lyric-line untimed">${renderRuby(line)}</div>`).join('')

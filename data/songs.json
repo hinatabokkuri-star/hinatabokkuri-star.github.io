@@ -1,8 +1,8 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-29T06:31:07.149Z",
+  "updated": "2026-12-29T15:10:13.767Z",
   "base_url": "https://hinatabokkuri-star.github.io",
-  "count": 77,
+  "count": 78,
   "songs": [
     {
       "title": "雪の底",
@@ -11864,6 +11864,27 @@
           "end": 182
         }
       ]
+    },
+    {
+      "title": "夜明けまで、あと一撃（フルオーケストラ版）",
+      "file": "suno_e7f63841-5920-49cc-b34c-5b0b30e66746",
+      "file_url": null,
+      "playback_type": "suno",
+      "suno_url": "https://suno.com/song/e7f63841-5920-49cc-b34c-5b0b30e66746",
+      "embed_url": "https://suno.com/embed/e7f63841-5920-49cc-b34c-5b0b30e66746",
+      "lyrics_text": "",
+      "artist": "HINATABOKKURI",
+      "instrumental": true,
+      "mv_url": "https://hinatabokkuri-star.github.io/mv/yoake-made-ato-ichigeki/",
+      "suno_hook_url": "https://suno.com/@hinatabokkuri/hook/c1f4870a-59bd-405e-9c2e-a80a3d69afe4",
+      "cover": "covers/yoake-made-ato-ichigeki.jpg?v=9b0ec65382eb",
+      "cover_url": "https://hinatabokkuri-star.github.io/covers/yoake-made-ato-ichigeki.jpg?v=9b0ec65382eb",
+      "genre": "orchestral",
+      "bpm": 172.2,
+      "album": null,
+      "comment": "開戦を告げる二つの強音。弦が駆け、金管が歌う。黒竜に挑む三人を描いた、フルオーケストラの戦闘曲。",
+      "lyrics_lrc": "",
+      "lyrics_parsed": []
     }
   ]
 }
