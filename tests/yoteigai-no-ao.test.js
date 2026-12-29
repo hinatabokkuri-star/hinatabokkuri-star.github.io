@@ -2,6 +2,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const { createHash } = require('node:crypto');
 const path = require('node:path');
 const vm = require('node:vm');
 
@@ -13,13 +14,17 @@ const id = 'df55ee90-f673-4c6e-8280-0050f66b2a32';
 const track = context.window.HB_SONGS.find(t => t.sunoId === id);
 const exported = JSON.parse(read('data/songs.json')).songs.find(t => t.file === slug + '.mp3');
 
-test('the song points to the selected Suno take without hosting another audio copy', () => {
-  assert.equal(track.playback, 'suno');
+test('the selected take plays the approved volume-corrected master directly', () => {
+  assert.equal(track.playback, 'file');
   assert.equal(track.title, '予定外の青');
   assert.equal(track.artist, 'ひなたぼっくり');
   assert.equal(track.duration, 256.64);
-  assert.equal(exported.file_url, null);
-  assert.equal(exported.embed_url, 'https://suno.com/embed/' + id);
+  assert.equal(exported.playback_type, 'file');
+  assert.equal(exported.file_url, 'https://hinatabokkuri-star.github.io/music/' + track.file);
+  assert.equal(exported.suno_url, 'https://suno.com/song/' + id);
+  assert.equal(exported.embed_url, undefined);
+  const mp3 = fs.readFileSync(path.join(__dirname, '..', 'music', track.file));
+  assert.equal(createHash('sha256').update(mp3).digest('hex'), 'd6de7bda7b1ff61b5394329b82cb08da21654ac6086e7d705784759a0ef29d14');
   assert.equal(track.mv, 'mv/' + slug + '/');
   assert.equal(exported.lyrics_text, track.lyricsText);
   assert.equal(exported.cover, track.cover);

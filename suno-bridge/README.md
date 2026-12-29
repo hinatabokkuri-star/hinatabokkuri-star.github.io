@@ -33,6 +33,13 @@ node scripts/suno_alignment_to_lrc.js alignment.json data/suno-test-lyrics.json 
 
 ## データと制約
 
-データ songs.json のスキーマ2では playback_type が file または suno です。Suno曲の file_url は null で、公式URLを suno_url / embed_url に持ちます。歌詞は lyrics_lrc / lyrics_parsed にあり、今回の曲は lyrics_parsed に行の終了時刻 end もあります。音声ファイルを必要とする利用側は playback_type が file の曲だけを選びます。
+採用テイクを保存済みで公開できる曲は、歌と台詞、音量補正を確認した完成音源を優先します。同名の別テイクは使いません。映像専用の効果音は個別に判断します。切り替える際は `songs.js` で曲の識別子を維持し、歌詞と台詞の時刻を完成音源に合わせて `node gen_songs_json.js` で公開データを更新します。
+
+`data/songs.json` のスキーマ2では、再生方法を `playback_type` で判別します。
+
+- `file` の曲は `file_url` のMP3を直接再生でき、拡張は不要です。`suno_url` がある場合は原曲へのリンクです。クレジットを含む `audio_title` があれば再生画面と保存名に使用します。
+- `suno` の曲は `file_url` が `null` です。`embed_url` で公式プレーヤーを読み込み、`suno_url` から曲のページを開けます。
+
+時刻付き歌詞は `lyrics_lrc` と `lyrics_parsed` にあります。行の終了時刻がある場合は `end` を参照します。
 
 Suno曲はオンライン再生です。Sunoの埋め込み仕様変更時には拡張の修正が必要になる場合があります。スマートフォンのSafari/PWAでは、このEdge拡張による連携は有効になりません。

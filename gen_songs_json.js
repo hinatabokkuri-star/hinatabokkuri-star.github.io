@@ -35,9 +35,10 @@ const enriched = songs.map(s => ({
   file: s.file,
   file_url: s.playback === 'suno' ? null : `${BASE}/music/${s.file}`,
   playback_type: s.playback === 'suno' ? 'suno' : 'file',
-  ...(s.playback === 'suno' ? {
+  ...(s.audioTitle ? { audio_title: s.audioTitle } : {}),
+  ...(s.sunoId ? {
     suno_url: `https://suno.com/song/${s.sunoId}`,
-    embed_url: `https://suno.com/embed/${s.sunoId}`,
+    ...(s.playback === 'suno' ? { embed_url: `https://suno.com/embed/${s.sunoId}` } : {}),
     lyrics_text: s.lyricsText || '',
   } : {}),
   ...(s.artist ? { artist: s.artist } : {}),

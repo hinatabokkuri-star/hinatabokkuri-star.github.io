@@ -2241,10 +2241,11 @@
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="audioB" preload="none" playsinline></audio>
 
-<script src="songs.js?v=herakyun-20261228"></script>
+<script src="songs.js?v=audio-20261229"></script>
 <script src="suno-player.js?v=suno-lyrics-20261009-1"></script>
 <script>
 const SONGS = window.HB_SONGS || [];
+const audioTitle = s => s.audioTitle || s.title;
 
 // Inject dynamic track count into tagline & hero
 (() => {
@@ -2312,7 +2313,7 @@ function renderRecentRow() {
     if (!s) return '';
     return `<div class="recent-card" data-file="${s.file}">
       <div class="cover" style="background-image: url('${s.cover}')"></div>
-      <div class="title">${s.title}</div>
+      <div class="title">${audioTitle(s)}</div>
     </div>`;
   }).join('');
   row.querySelectorAll('.recent-card').forEach(card => {
@@ -2337,7 +2338,7 @@ function showResumeBanner() {
   const sec = Math.floor(saved.currentTime % 60);
   const banner = document.getElementById('resumeBanner');
   document.getElementById('resumeCover').style.backgroundImage = `url('${s.cover}')`;
-  document.getElementById('resumeTitle').textContent = s.title;
+  document.getElementById('resumeTitle').textContent = audioTitle(s);
   const modeTag = saved.shuffleMode ? ' · 🔀シャッフル' : '';
   const repTag = saved.repeatMode === 'all' ? ' · 🔁全曲' : saved.repeatMode === 'one' ? ' · 🔂1曲' : '';
   document.getElementById('resumeTime').textContent = `${m}:${String(sec).padStart(2, '0')} から再開${modeTag}${repTag}`;
@@ -2505,7 +2506,7 @@ function render() {
       <div class="tile-cover" data-lazy-bg="${s.cover}"></div>
       <div class="tile-meta">
         <span class="genre-tag">${s.genre}</span>
-        <div class="tile-title">${s.title}</div>
+        <div class="tile-title">${audioTitle(s)}</div>
         <div class="tile-comment">${s.comment}</div>
       </div>
     `;
@@ -2693,7 +2694,7 @@ function playCurrent() {
     setTimeout(() => resumeBanner.classList.remove('show'), 10000);
   }
   npCover.style.backgroundImage = `url('${s.cover}')`;
-  npTitle.textContent = s.title;
+  npTitle.textContent = audioTitle(s);
   npLyricInline.textContent = '';
   npProgressFill.style.width = '0%';
   document.getElementById('npTimeCurrent').textContent = isSuno && !sunoAudio.connected ? '—' : '0:00';
@@ -2778,7 +2779,7 @@ document.getElementById('audioB').addEventListener('timeupdate', resumeSaveTick)
 function updateMediaSession(s) {
   if (!('mediaSession' in navigator)) return;
   navigator.mediaSession.metadata = new MediaMetadata({
-    title: s.title,
+    title: audioTitle(s),
     artist: s.artist || 'hinatabokkuri',
     album: 'HINATA AI MUSIC',
     artwork: [
@@ -3265,7 +3266,7 @@ async function startCrossfade() {
   currentIdx = nextIdx;
   const s = queue[currentIdx];
   npCover.style.backgroundImage = `url('${s.cover}')`;
-  npTitle.textContent = s.title;
+  npTitle.textContent = audioTitle(s);
   updateAlbumTag();
   // Update duration immediately (canplay already fired, so duration is available)
   if (isFinite(incoming.duration) && incoming.duration > 0) {
@@ -3379,7 +3380,7 @@ function renderAbout() {
   ].filter(Boolean).join('　/　');
   const mediaLink = s.playback === 'suno'
     ? `<a class="np-dl-btn" href="https://suno.com/song/${s.sunoId}" target="_blank" rel="noopener">↗ Sunoで開く</a>`
-    : `<a class="np-dl-btn" href="music/${s.file}" download="${s.title}.mp3">⬇ MP3 ダウンロード</a>`;
+    : `<a class="np-dl-btn" href="music/${s.file}" download="${audioTitle(s)}.mp3">⬇ MP3 ダウンロード</a>`;
   const mvLink = s.mv ? `<a class="np-dl-btn" href="${s.mv}">▶ MVを観る</a>` : '';
   el.innerHTML = `<div>${s.comment || '（説明なし）'}</div>${meta ? `<div class="np-about-meta">${meta}</div>` : ''}${mediaLink}${mvLink}`;
   if (s.mv) {
@@ -3398,7 +3399,7 @@ function renderQueue() {
   npQueue.innerHTML = queue.map((s, i) => `
     <div class="np-queue-item ${i === currentIdx ? 'current' : ''}" data-idx="${i}">
       <div class="np-queue-cover" style="background-image: url('${s.cover}')"></div>
-      <div class="np-queue-title">${i === currentIdx ? '♪ ' : ''}${s.title}</div>
+      <div class="np-queue-title">${i === currentIdx ? '♪ ' : ''}${audioTitle(s)}</div>
       <div class="np-queue-num">${String(i + 1).padStart(2, '0')}</div>
     </div>
   `).join('');
@@ -3422,7 +3423,7 @@ function renderFeatured() {
         <span class="badge${s.badgePosition ? ' badge-' + s.badgePosition : ''}">NEW</span>
       </div>
       <div class="meta">
-        <div class="ft-title">${s.title}</div>
+        <div class="ft-title">${audioTitle(s)}</div>
         <div class="ft-sub">${s.comment}</div>
         ${s.mv ? `<a class="featured-mv-link" href="${s.mv}">▶ MVを観る</a>` : ''}
       </div>
@@ -3462,7 +3463,7 @@ function renderDailyPick() {
         <span class="badge${s.badgePosition ? ' badge-' + s.badgePosition : ''}" style="background:var(--cyan);color:#000;">PICK</span>
       </div>
       <div class="meta">
-        <div class="ft-title">${s.title}</div>
+        <div class="ft-title">${audioTitle(s)}</div>
         <div class="ft-sub">${s.comment}</div>
       </div>
     </div>
@@ -3986,7 +3987,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
   const basename = s.file.replace(/\.mp3$/, '');
   const url = `https://hinatabokkuri-star.github.io/?play=${encodeURIComponent(basename)}`;
   // URL embedded in text so X composer shows it even when receiving app ignores the url field
-  const text = `「${s.title}」とってもいい曲だから聞いてみて\n${url}`;
+  const text = `「${audioTitle(s)}」とってもいい曲だから聞いてみて\n${url}`;
   // 1) Web Share API with jacket file (best case: mobile native share sheet with image attached)
   if (navigator.share && navigator.canShare) {
     try {
@@ -3996,7 +3997,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
         const ext = blob.type.includes('png') ? 'png' : 'jpg';
         const file = new File([blob], `${basename}.${ext}`, { type: blob.type || 'image/jpeg' });
         if (navigator.canShare({ files: [file] })) {
-          await navigator.share({ title: s.title, text, files: [file] });
+          await navigator.share({ title: audioTitle(s), text, files: [file] });
           if (typeof gtag !== 'undefined') gtag('event', 'share_track', { track_title: s.title, network: 'native_file' });
           return;
         }
@@ -4009,7 +4010,7 @@ document.getElementById('btnShare').addEventListener('click', async () => {
   // 2) Web Share API without file
   if (navigator.share) {
     try {
-      await navigator.share({ title: s.title, text });
+      await navigator.share({ title: audioTitle(s), text });
       if (typeof gtag !== 'undefined') gtag('event', 'share_track', { track_title: s.title, network: 'native' });
       return;
     } catch (e) {

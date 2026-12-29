@@ -1,6 +1,6 @@
 (() => {
   // Times are [first, past last) frames of the approved 24 fps subtitles.
-  // The spoken replies belong to the film only, never the Suno track.
+  // The film and portfolio MP3 share these replies. The original Suno take omits them.
   const cues = [
     [8, 43, "g", "ねえ、見てる？"],
     [48, 92, "m", "えっ、あ、見てます"],
