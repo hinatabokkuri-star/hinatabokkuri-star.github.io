@@ -82,3 +82,38 @@ test('the card, film page and song player are connected without a media download
   assert.ok(panel.innerHTML.includes(info.suno_url));
   assert.doesNotMatch(panel.innerHTML, /download|\.mp[34]/i);
 });
+
+test('the standalone lyric sheet shows the same verses without starting playback', () => {
+  const rev = home.match(/src="songs\.js\?v=([^"]+)"/)[1];
+  assert.ok(page.includes('../../songs.js?v=' + rev));
+  assert.ok(page.includes('aria-controls="lyrics" hidden'));
+  assert.ok(page.includes('<form method="dialog">'));
+  const script = page.match(/<script>([\s\S]*?)<\/script>/)[1];
+  function openPage(list) {
+    const title = {}, lines = {};
+    const sheet = {
+      querySelector: selector => selector === '.verses' && lines,
+      showModal() { this.open = true; },
+    };
+    const button = {
+      hidden: true,
+      addEventListener(event, callback) { this[event] = callback; },
+    };
+    const document = {
+      addEventListener(event, callback) { assert.equal(event, 'DOMContentLoaded'); callback(); },
+      getElementById: id => ({ lyrics: sheet, 'lyric-title': title })[id],
+      querySelector: selector => selector === '.words' && button,
+    };
+    vm.runInNewContext(script, { document, window: { HB_SONGS: list } });
+    return { sheet, title, lines, button };
+  }
+  assert.equal(openPage(undefined).button.hidden, true);
+  assert.equal(openPage(tracks.filter(s => s !== entry)).button.hidden, true);
+  const { sheet, title, lines, button } = openPage(tracks);
+  assert.equal(button.hidden, false);
+  assert.ok(!sheet.open);
+  button.click();
+  assert.ok(sheet.open);
+  assert.equal(title.textContent, info.title);
+  assert.equal(lines.textContent, info.lyrics_text);
+});

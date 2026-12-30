@@ -19,6 +19,7 @@
   <meta property="og:image:alt" content="片方だけ、銀河行き。泡に乗った靴下と相棒が、銀河の真ん中でひとつの星を持っている。">
   <meta property="og:url" content="https://hinatabokkuri-star.github.io/mv/katahou-dake-gingayuki/">
   <link rel="stylesheet" href="../scenery.css?v=20261222">
+  <script defer src="../../songs.js?v=gingayuki-20261230"></script>
   <style>
     :root {
       --base: #0c1835;
@@ -41,6 +42,61 @@
     .story span { font-weight: 800; }
     .listen { background: var(--sun); }
     .listen:hover { background: #ffe6aa; }
+    .words {
+      font-family: inherit;
+      background: #091933d9;
+      color: var(--paper);
+      border: 1px solid #b9ede98c;
+      cursor: pointer;
+    }
+    .words[hidden] { display: none; }
+    .words:hover { background: #203758; border-color: #b9ede9; }
+    .words svg { color: #b9ede9; }
+    #lyrics {
+      padding: 0;
+      width: min(29rem, 94vw);
+      max-width: 94vw;
+      max-height: 90svh;
+      overflow: hidden;
+      color: var(--paper);
+      background: linear-gradient(#12294b, var(--base) 26%);
+      border: 1px solid #b9ede950;
+      border-radius: 1.2rem;
+      box-shadow: 0 24px 80px #0009;
+    }
+    #lyrics::backdrop { background: #03091cc7; }
+    #lyrics form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .3rem;
+      padding: .5rem .65rem .5rem 1.15rem;
+      border-bottom: 1px solid #b9ede93b;
+    }
+    #lyrics h2 { font: 750 clamp(1rem, 4.65vw, 1.28rem)/1.45 var(--serif); color: var(--sun); }
+    #lyrics button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      color: #b9ede9;
+      background: #b9ede912;
+      cursor: pointer;
+    }
+    #lyrics button:hover { background: #b9ede92e; }
+    .verses {
+      max-height: min(37rem, calc(90svh - 4.5rem));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      outline-offset: -4px;
+      padding: 1.35rem .7rem 2rem;
+      white-space: pre-line;
+      text-align: center;
+      font-size: clamp(.91rem, 4.3vw, 1.1rem);
+      line-height: 1.95;
+    }
     figure {
       container-type: inline-size;
       background: #0c1835;
@@ -126,6 +182,10 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 1 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
           楽曲を聴く
         </a>
+        <button type="button" class="listen words" aria-haspopup="dialog" aria-controls="lyrics" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>
+          歌詞を読む
+        </button>
       </div>
     </section>
     <figure>
@@ -141,5 +201,26 @@
       </figcaption>
     </figure>
   </main>
+  <dialog id="lyrics" aria-labelledby="lyric-title">
+    <form method="dialog">
+      <h2 id="lyric-title"></h2>
+      <button aria-label="歌詞を閉じる" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="verses" role="region" aria-label="歌詞" tabindex="0"></div>
+  </dialog>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const song = window.HB_SONGS?.find(item => item.mv === 'mv/katahou-dake-gingayuki/');
+      const sheet = document.getElementById('lyrics');
+      if (!song?.lyricsText || !sheet.showModal) return;
+      const button = document.querySelector('.words');
+      document.getElementById('lyric-title').textContent = song.title;
+      sheet.querySelector('.verses').textContent = song.lyricsText;
+      button.addEventListener('click', () => sheet.showModal());
+      button.hidden = false;
+    });
+  </script>
 </body>
 </html>
