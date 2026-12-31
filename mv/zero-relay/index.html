@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#271e42">
+  <title>0時リレー｜HINATABOKKURI</title>
+  <meta name="description" content="ひなたぼっくり「0時リレー」。雪の街を駆ける小さな星が、窓から窓へ新年の光を運ぶ。縦型アニメーションMV全編3分39秒。">
+  <link rel="icon" href="../../icons/icon-192.png" type="image/png">
+  <link rel="canonical" href="https://hinatabokkuri-star.github.io/mv/zero-relay/">
+  <meta property="og:type" content="video.other">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="HINATA AI MUSIC">
+  <meta property="og:title" content="0時リレー｜HINATABOKKURI">
+  <meta property="og:description" content="いま、この星にふたつの年。ひなたぼっくりの新年を祝う縦型アニメーションMVの全編をSunoで。">
+  <meta property="og:image" content="https://hinatabokkuri-star.github.io/covers/zero-relay.jpg?v=6f8c6c06948e">
+  <meta property="og:image:width" content="2048">
+  <meta property="og:image:height" content="2048">
+  <meta property="og:image:alt" content="0時リレー。朝日を背にした小さな地球を気球と光が巡る、ひなたぼっくりのジャケット。">
+  <meta property="og:url" content="https://hinatabokkuri-star.github.io/mv/zero-relay/">
+  <link rel="stylesheet" href="../scenery.css?v=20261222">
+  <script defer src="../../songs.js?v=relay-20261231"></script>
+  <style>
+    :root {
+      --base: #271e42;
+      --paper: #fff2d6;
+      --ink: #101c37;
+      --night: 32 24 54;
+      --sun: #ffdb9f;
+      --sky: radial-gradient(ellipse at 28% 82%, #374574, #142951 43%, #09142d 82%);
+      --horizon: #142951;
+      --scene: url("/mv/zero-relay/globe.webp");
+      --position: 50% 51%;
+      --mobile-position: 35% 48%;
+      --fade: 32%;
+    }
+    h1 { font-size: min(17cqi, 8.6svh, 5.4rem); line-height: 1.18; }
+    .dest { display: block; width: fit-content; color: var(--sun); font-size: 1.2em; }
+    .dest svg { width: 108%; height: auto; right: -.045em; bottom: -.14em; overflow: visible; }
+    .artist { margin-top: 1.65rem; color: #cef5ee; font-family: Arial, sans-serif; }
+    .story { color: #fff9ed; }
+    .story span { font-weight: 800; }
+    .listen { background: var(--sun); }
+    .listen:hover { background: #ffe6aa; }
+    .words {
+      font-family: inherit;
+      background: #30254ad9;
+      color: var(--paper);
+      border: 1px solid #cef5ee8c;
+      cursor: pointer;
+    }
+    .words[hidden] { display: none; }
+    .words:hover { background: #203758; border-color: #cef5ee; }
+    .words svg { color: #cef5ee; }
+    #lyrics {
+      padding: 0;
+      width: min(29rem, 94vw);
+      max-width: 94vw;
+      max-height: 90svh;
+      overflow: hidden;
+      color: var(--paper);
+      background: linear-gradient(#493a5e, var(--base) 26%);
+      border: 1px solid #cef5ee50;
+      border-radius: 1.2rem;
+      box-shadow: 0 24px 80px #0009;
+    }
+    #lyrics::backdrop { background: #03091cc7; }
+    #lyrics form {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .3rem;
+      padding: .5rem .65rem .5rem 1.15rem;
+      border-bottom: 1px solid #cef5ee3b;
+    }
+    #lyrics h2 { font: 750 clamp(1rem, 4.65vw, 1.28rem)/1.45 var(--serif); color: var(--sun); }
+    #lyrics button {
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      color: #cef5ee;
+      background: #cef5ee12;
+      cursor: pointer;
+    }
+    #lyrics button:hover { background: #cef5ee2e; }
+    .verses {
+      max-height: min(37rem, calc(90svh - 4.5rem));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      outline-offset: -4px;
+      padding: 1.35rem .7rem 2rem;
+      white-space: pre-line;
+      text-align: center;
+      font-size: clamp(.91rem, 4.3vw, 1.1rem);
+      line-height: 1.95;
+    }
+    figure {
+      container-type: inline-size;
+      background: #271e42;
+      border-radius: 16px;
+      box-shadow: 0 0 0 1px #c3d6f360, 0 19px 72px #040917b0;
+    }
+    .frame { display: block; border-radius: 15px 15px 0 0; box-shadow: none; }
+    .frame img { width: 100%; display: block; height: auto; }
+    .frame:focus-visible { outline-offset: 5px; }
+    .watch {
+      position: absolute;
+      top: 70%;
+      left: 50%;
+      translate: -50% -50%;
+      width: clamp(41px, 17%, 76px);
+      color: #fff5d9;
+      filter: drop-shadow(0 4px 12px #0b0b2580);
+    }
+    .watch svg { width: 100%; height: auto; transition: transform .22s ease-out; }
+    .watch circle { stroke-width: 1.6; fill: #271e42d9; }
+    .watch path { stroke: none; fill: currentColor; }
+    .frame:hover svg, .frame:focus-visible svg { transform: scale(1.08); }
+    figcaption { gap: .42rem; min-height: 44px; padding-inline: .82rem; }
+    figcaption a { font-weight: 700; color: var(--sun); }
+    figcaption a:hover { color: white; }
+    @container (max-width: 232px) {
+      figcaption span { display: none; }
+      figcaption a { margin: auto; }
+    }
+    .portrait-scene::after {
+      width: 100%;
+      height: 100%;
+      mask-image: none;
+      background: radial-gradient(ellipse 47% 53% at 17% 27%, #231a41f7 12%, #392953ce 55%, transparent),
+        linear-gradient(180deg, #08112d99, #271e4252 47%, #271e4214 72%, #07143117),
+        var(--scene) var(--position) / cover no-repeat;
+    }
+    .portrait-scene main::before { display: none; }
+    @media (orientation: portrait) and (min-width: 741px) {
+      .portrait-scene::after { background-position: center, center, 45% center; }
+    }
+    @media (max-width: 740px) and (orientation: portrait), (max-width: 560px) {
+      .copy h1 { font-size: min(10.25vw, 5.25svh, 3.55rem); }
+      .dest { display: inline; font-size: 1em; }
+      .dest svg { bottom: -.065em; }
+      .artist { margin: .12rem 0 0; }
+      .copy .story { margin: .5rem 0 .25rem; line-height: 1.76; }
+      figure { width: min(100%, max(10.4rem, calc(51svh - 10.85rem))); }
+      figcaption { min-height: 39px; font-size: .74rem; }
+      .portrait-scene::after {
+        background: linear-gradient(180deg, #211939ee 10%, #09132e5c 40%, #271e422b 64%, #1f1b3bf2 91%),
+          var(--scene) var(--mobile-position) / cover no-repeat;
+      }
+    }
+    @media (max-width: 560px) and (max-height: 640px) {
+      main { row-gap: .3rem; padding-block: .18rem max(.3rem, env(safe-area-inset-bottom)); }
+      .copy .story { font-size: .81rem; margin: .1rem 0 0; line-height: 1.58; }
+      .copy h1 { font-size: min(9.8vw, 5.2svh); }
+      figure { margin-top: 1.55rem; width: clamp(9.2rem, 27svh, 10.4rem); }
+      figcaption { min-height: 34px; }
+    }
+    @media (min-width: 561px) and (orientation: landscape) and (max-height: 560px) {
+      h1 { font-size: min(15cqi, 11svh); }
+      .artist { margin-top: 1.05rem; }
+      figcaption { min-height: 32px; }
+    }
+  </style>
+</head>
+<body class="portrait-scene">
+  <main>
+    <nav aria-label="ミュージックビデオ一覧">
+      <a href="../../#music-videos" class="back">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>HINATA AI MUSIC
+      </a>
+    </nav>
+    <section class="copy" aria-labelledby="title">
+      <h1 id="title">0時<span class="dest">リレー<svg viewBox="0 0 340 24" aria-hidden="true"><path d="M4 6Q90 36 335 3" stroke-width="1.3" stroke-dasharray="5 5"/><path d="M268 0q1 10 10 10-9 1-10 11-1-10-10-11 9 0 10-10Z" fill="currentColor" stroke="none"/></svg></span></h1>
+      <p class="artist">ひなたぼっくり</p>
+      <p class="story">みかんをくるりと回す間に、<br>どこかの街が新しい年を迎える。<br><span>次の「おめでとう」は、どの窓へ？</span></p>
+      <div class="actions">
+        <a href="../../?play=suno_dcc866ff-c508-445a-91c7-aa59b56f69be" class="listen" aria-label="楽曲を聴く　0時リレー">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15v-3a9 9 0 1 1 18 0v3"/><rect x="3" y="12" width="5" height="9" rx="2"/><rect x="16" y="12" width="5" height="9" rx="2"/></svg>
+          楽曲を聴く
+        </a>
+        <button type="button" class="listen words" aria-haspopup="dialog" aria-controls="lyrics" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6C9 4 5 4 2 5v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-3-1-7-1-10 1v14"/></svg>
+          歌詞を読む
+        </button>
+      </div>
+    </section>
+    <figure>
+      <a class="frame" href="https://suno.com/@hinatabokkuri/hook/eafc3674-a906-4e40-b016-134f67b67766" target="_blank" rel="noopener" aria-label="0時リレーのMVをSunoで観る（全編3分39秒、新しいタブ）">
+        <img src="poster.jpg" width="1080" height="1920" alt="星を頂く時計塔と雪の街。空に「0時リレー」と「ひなたぼっくり」の文字">
+        <span class="watch" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="30"/><path d="M26 20 45 32 26 44Z"/></svg>
+        </span>
+      </a>
+      <figcaption>
+        <span>全編　3:39</span>
+        <a href="https://suno.com/@hinatabokkuri/hook/eafc3674-a906-4e40-b016-134f67b67766" target="_blank" rel="noopener">SunoでMVを観る<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
+      </figcaption>
+    </figure>
+  </main>
+  <dialog id="lyrics" aria-labelledby="lyric-title">
+    <form method="dialog">
+      <h2 id="lyric-title"></h2>
+      <button aria-label="歌詞を閉じる" autofocus>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </form>
+    <div class="verses" role="region" aria-label="歌詞" tabindex="0"></div>
+  </dialog>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const song = window.HB_SONGS?.find(item => item.mv === 'mv/zero-relay/');
+      const sheet = document.getElementById('lyrics');
+      if (!song?.lyricsText || !sheet.showModal) return;
+      const button = document.querySelector('.words');
+      document.getElementById('lyric-title').textContent = song.title;
+      sheet.querySelector('.verses').textContent = song.lyricsText;
+      button.addEventListener('click', () => sheet.showModal());
+      button.hidden = false;
+    });
+  </script>
+</body>
+</html>
