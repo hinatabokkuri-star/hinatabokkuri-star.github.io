@@ -1,0 +1,153 @@
+:root {
+  --base: #071613;
+  --paper: #fff4dd;
+  --ink: #152119;
+  --night: 4 17 16;
+  --sun: #f1c48e;
+  --mv-accent: #fbe6c3;
+  --sky: radial-gradient(ellipse at 18% 44%, #23443c, #0b2220 49%, #051110 93%);
+  --horizon: #0b2521;
+  --scene: url("/mv/saigo-no-10en/platform.webp");
+  --position: 45% 56%;
+  --mobile-position: 50% 55%;
+  --fade: 28%;
+  --serif: "Yu Mincho", "Hiragino Mincho ProN", "Noto Serif JP", "MS PMincho", serif;
+}
+[hidden] { display: none !important; }
+body::after {
+  height: 100svh;
+  background: linear-gradient(90deg, #04151285, #08191638 37%, #031512c4 77%),
+    linear-gradient(#06161365, #06181545 40%, transparent 60%, #06161352),
+    var(--scene) var(--position) / cover no-repeat;
+  mask-image: none;
+}
+main::before {
+  background: radial-gradient(ellipse 42% 47% at 26% 36%, #041412b0, transparent),
+    linear-gradient(transparent 80%, #0313109c);
+}
+.back { color: #d9eae3; }
+.copy { margin-top: 11svh; }
+h1 {
+  font-size: clamp(2.9rem, min(17.5cqi, 10svh), 6.9rem);
+  font-weight: 600;
+  letter-spacing: .018em;
+  text-shadow: 0 2px 18px #0007;
+}
+h1 .small { font-size: .74em; }
+.copper {
+  color: var(--sun);
+  font: normal 1.22em/1 Georgia, "Times New Roman", serif;
+  letter-spacing: -.07em;
+  margin-inline: .05em .10em;
+}
+.artist { font-family: var(--serif); letter-spacing: .36em; color: #ffe8c6; }
+.copy .story {
+  font-size: clamp(.95rem, 3.95cqi, 1.2rem);
+  line-height: 2;
+  letter-spacing: .045em;
+  margin-top: min(4.4svh, 2.35rem);
+  margin-left: .12rem;
+}
+.frame { border-radius: 12px; box-shadow: 0 0 0 1px #f1c48e60, 0 25px 58px #0008; }
+.start { padding-bottom: 19%; }
+.start svg { stroke: #fff2da; fill: #0d201bc2; }
+.start path { fill: #fff2da; }
+.listen { background: var(--sun); }
+.listen:hover { background: #ffdfae; }
+.words, #lyrics button {
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  font: inherit;
+}
+.words {
+  display: inline-flex;
+  border-radius: 99px;
+  align-items: center;
+  gap: .58em;
+  font-size: .9rem;
+  font-weight: 600;
+  padding: .58rem 1.18rem;
+  min-height: 48px;
+  border: 1px solid #ffefd3b0;
+  background: #041511ab;
+}
+.words:hover, .words[aria-expanded="true"] { background: #27453e; }
+figure mv-download a.mv-download-link { border-color: #f6dbb08c; }
+main.reading { grid-template-rows: 3rem auto 1fr; }
+.reading figure { grid-row: 1 / 4; }
+.reading .copy { margin-top: 2svh; }
+.reading h1 { font-size: min(14cqi, 7svh); }
+.reading .artist, .reading .story { display: none; }
+.reading .actions { margin-top: 1.1rem; }
+#lyrics {
+  grid-area: 3 / 1;
+  margin-top: 1.3rem;
+  max-width: 31rem;
+  border-block: 1px solid #facf972e;
+  background: linear-gradient(90deg, #001411df, #071914b8);
+}
+.hint {
+  padding: .82rem 1.05rem;
+  font-size: .77rem;
+  color: #f0d9b6;
+  letter-spacing: .035em;
+  border-bottom: 1px solid #fff2da26;
+}
+#lyrics ol {
+  overflow: auto;
+  height: clamp(10rem, 100svh - 24rem, 29rem);
+  padding: .55rem .3rem;
+  margin: 0;
+  scrollbar-color: #f1c48e80 transparent;
+  scrollbar-width: thin;
+  list-style: none;
+  overscroll-behavior: contain;
+}
+#lyrics li.stanza { margin-top: .95rem; }
+#lyrics button {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-left: 2px solid transparent;
+  min-height: 44px;
+  padding: .56rem .72rem;
+  font: 600 clamp(.94rem, 1.4vw, 1.12rem)/1.5 var(--serif);
+  text-align: left;
+  letter-spacing: .04em;
+  outline-offset: -3px;
+}
+#lyrics button:hover { background: #ffffff0e; }
+#lyrics button[aria-current] { color: #ffda9e; background: #ecc3851a; border-left-color: currentColor; }
+
+@media (min-width: 741px) and (max-height: 700px) {
+  .copy { margin-top: 7svh; }
+  .reading .copy { margin-top: .5rem; }
+  .reading .actions, #lyrics { margin-top: .75rem; }
+  .copy .story { margin-top: 1.3rem; }
+  #lyrics ol { height: max(10rem, calc(100svh - 19rem)); }
+}
+@media (max-width: 740px) and (orientation: portrait), (max-width: 560px) {
+  body::after { background-position: var(--mobile-position); }
+  main::before { background: linear-gradient(#041513bf, transparent 42%, #051711d6 89%); }
+  .copy .story { margin: .75rem 0 1.2rem; font-size: clamp(.83rem, 3.7vw, 1rem); }
+  .copy h1 { font-size: clamp(2rem, min(11.6vw, 5.9svh), 3.7rem); }
+  .artist { letter-spacing: .24em; }
+  .words { font-size: .79rem; padding: .43rem 1rem; min-height: 43px; }
+  main.reading { grid-template-rows: auto auto auto 1fr; row-gap: .48rem; }
+  .reading h1, .reading figcaption, .reading figure mv-download { display: none; }
+  .reading figure { grid-area: 2 / 1; width: min(100%, 24svh); margin: 0; }
+  .reading .actions { grid-area: 3 / 1; margin-top: .12rem; }
+  #lyrics { grid-area: 4 / 1; width: 100%; max-width: 30rem; margin: 0 auto; }
+  .hint { font-size: .75rem; padding: .52rem 0; text-align: center; }
+  #lyrics ol { height: max(8rem, calc(57svh - 10.5rem)); }
+  #lyrics button { text-align: center; padding-inline: .2rem; }
+}
+@media (min-width: 561px) and (orientation: landscape) and (max-height: 560px) {
+  .copy { margin-top: 7svh; }
+  .words { min-height: 38px; padding: .38rem .7rem; font-size: .77rem; }
+  .reading .copy, #lyrics { margin-top: .35rem; }
+  .reading .actions { margin-top: .45rem; }
+  .hint { padding: .4rem .7rem; font-size: .72rem; }
+  #lyrics ol { height: max(7rem, calc(100svh - 13.1rem)); }
+}

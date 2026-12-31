@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "updated": "2026-12-29T23:51:25.505Z",
+  "updated": "2026-12-31T00:59:50.296Z",
   "base_url": "https://hinatabokkuri-star.github.io",
   "count": 79,
   "songs": [
@@ -3801,6 +3801,7 @@
       "file": "saigo_no_10en.mp3",
       "file_url": "https://hinatabokkuri-star.github.io/music/saigo_no_10en.mp3",
       "playback_type": "file",
+      "mv_url": "https://hinatabokkuri-star.github.io/mv/saigo-no-10en/",
       "cover": "covers/saigo_no_10en.jpg",
       "cover_url": "https://hinatabokkuri-star.github.io/covers/saigo_no_10en.jpg",
       "genre": "ballad",

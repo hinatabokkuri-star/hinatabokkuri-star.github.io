@@ -3,6 +3,9 @@
 (() => {
   const base = 'https://pub-f2b81be41b2b4aedb2d7072a28737c03.r2.dev/downloads/mv/';
   const files = {
+    'saigo_no_10en': [
+      { file: 'saigo-no-10en-a80a14b03f6d.mp4', bytes: 94513361, name: '最後の10円_MV.mp4' },
+    ],
     'herakyun': [
       { file: 'herakyun-723bcf1dd0de.mp4', bytes: 146597610, name: 'ヘラきゅん！_MV｜11.ai.mp4' },
     ],
