@@ -2318,7 +2318,7 @@
 <audio id="audio" preload="none" playsinline></audio>
 <audio id="audioB" preload="none" playsinline></audio>
 
-<script src="songs.js?v=relay-20261231"></script>
+<script src="songs.js?v=be-real-20270101"></script>
 <script src="suno-player.js?v=suno-lyrics-20261009-1"></script>
 <script>
 const SONGS = window.HB_SONGS || [];
@@ -4166,7 +4166,7 @@ render();
 (() => {
   const basename = new URLSearchParams(location.search).get('play');
   if (!basename) return;
-  const target = SONGS.find(x => x.file.replace(/\.mp3$/, '') === basename);
+  const target = SONGS.find(x => x.file.replace(/\.mp3$/, '') === basename || x.legacyPlayKey === basename);
   if (!target) return;
   queue = [...SONGS];
   currentIdx = SONGS.indexOf(target);

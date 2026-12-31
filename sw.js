@@ -1,5 +1,5 @@
 // Code cache: bumped on each deploy via bump_sw.sh (triggers RELOAD notification)
-const CACHE = 'hina-202612312210';
+const CACHE = 'hina-202701010837';
 // Music cache: stable across deployments (mp3 / covers / Suno CDN images survive bumps)
 const CACHE_MUSIC = 'hina-music-v1';
 
@@ -23,6 +23,8 @@ self.addEventListener('activate', event => {
         cache.delete('/music/hyakki_yakou.mp3'),
         cache.delete('/covers/oku_e_oku_e.jpg'),
         cache.delete('/music/oku_e_oku_e.mp3'),
+        cache.delete('/covers/be_real.jpg', { ignoreSearch: true }),
+        cache.delete('/music/be_real.mp3', { ignoreSearch: true }),
       ]))
       .then(() => self.clients.claim())
       .then(() => self.clients.matchAll({ type: 'window' }))
