@@ -9,7 +9,7 @@ const { createHash } = require('node:crypto');
 const read = name => fs.readFileSync(path.join(__dirname, '..', name));
 const id = 'dcc866ff-c508-445a-91c7-aa59b56f69be';
 const dir = 'mv/zero-relay/';
-const hook = 'https://suno.com/@hinatabokkuri/hook/eafc3674-a906-4e40-b016-134f67b67766';
+const hook = 'https://suno.com/@hinatabokkuri/hook/4065bbdd-8182-4e0e-8057-443cfffb956b';
 const context = { window: {} };
 vm.runInNewContext(read('songs.js').toString(), context);
 const tracks = context.window.HB_SONGS;

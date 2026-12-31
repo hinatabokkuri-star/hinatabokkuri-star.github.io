@@ -1184,7 +1184,7 @@
       bpm: 133.3,
       badgePosition: 'middle-left',
       mv: 'mv/zero-relay/',
-      sunoHook: 'https://suno.com/@hinatabokkuri/hook/eafc3674-a906-4e40-b016-134f67b67766',
+      sunoHook: 'https://suno.com/@hinatabokkuri/hook/4065bbdd-8182-4e0e-8057-443cfffb956b',
       comment: 'こたつのみかんをひと回し。地球のどこかで、またひとつ年が明ける。最初の「やってみたい」が手帳から弾み出す、新年のユーロポップ。',
       lyricsText: `Midnight relay
 おめでとうが　走ってく
